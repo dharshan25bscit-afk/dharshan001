@@ -4,6 +4,7 @@ import '../data/shielda_data.dart';
 import '../services/progress_store.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common_widgets.dart';
+import 'report_cybercrime_screen.dart';
 
 class ReferenceScreen extends StatefulWidget {
   final ProgressStore store;
@@ -323,6 +324,35 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
       children: [
+        Card(
+          color: AppColors.skyTint,
+          child: ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            leading: const CircleAvatar(
+              backgroundColor: AppColors.primaryBlue,
+              child: Icon(Icons.local_police_rounded, color: Colors.white),
+            ),
+            title: const Text(
+              'How to Report Cybercrime in India',
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 15,
+                color: AppColors.deepNavy,
+              ),
+            ),
+            subtitle: const Text(
+              'Official channels, step-by-step reporting, and evidence preservation guide.',
+              style: TextStyle(fontSize: 12.5, color: AppColors.slateText),
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.primaryBlue),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const ReportCybercrimeScreen()),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 14),
         ...ShieldaData.helplines.map((contact) {
           return Padding(
             padding: const EdgeInsets.only(bottom: 12),
