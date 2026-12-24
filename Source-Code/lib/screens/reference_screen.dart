@@ -38,7 +38,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
         appBar: AppBar(
           leading: widget.onOpenMenu != null
@@ -50,9 +50,12 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               : null,
           title: const Text('Resources'),
           bottom: const TabBar(
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
             labelColor: AppColors.primaryBlue,
             indicatorColor: AppColors.primaryBlue,
             tabs: [
+              Tab(text: 'Quick Guide'),
               Tab(text: 'Action Steps'),
               Tab(text: 'Glossary'),
               Tab(text: 'Helplines'),
@@ -65,6 +68,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               constraints: const BoxConstraints(maxWidth: 860),
               child: TabBarView(
                 children: [
+                  _buildQuickGuideTab(),
                   _buildChecklistTab(),
                   _buildGlossaryTab(),
                   _buildHelplinesTab(context),
@@ -74,6 +78,66 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildQuickGuideTab() {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+      children: const [
+        _GuideCard(
+          icon: Icons.menu_book_rounded,
+          title: 'Key Cyber Safety Definitions',
+          items: [
+            'Phishing: Fake emails/SMS/calls pretending to be trusted sources to steal passwords, OTPs, or money.',
+            'Malware: Harmful software (viruses, spyware, ransomware) designed to damage devices or steal data.',
+            'Identity Theft: Misusing someone’s name, photos, phone number, or ID documents without consent.',
+            '2FA / MFA: An extra verification code (app/OTP/key) required along with your password.',
+            'Doxxing: Publishing private information (address, phone number) online to harass or intimidate.',
+          ],
+          accentColor: AppColors.primaryBlue,
+          backgroundColor: AppColors.skyTint,
+        ),
+        SizedBox(height: 12),
+        _GuideCard(
+          icon: Icons.warning_amber_rounded,
+          title: 'Common Warning Signs',
+          items: [
+            'Urgent threats like "account blocked tonight" or tight countdown timers.',
+            'Misspelled domain names, shortened URLs, or personal numbers claiming to be banks.',
+            'Requests for OTPs, PINs, CVVs, or installing screen-sharing apps for a "refund".',
+            'Unknown login alerts, unexpected password resets, or unfamiliar loan inquiries.',
+          ],
+          accentColor: AppColors.warningAmber,
+          backgroundColor: AppColors.warningBg,
+        ),
+        SizedBox(height: 12),
+        _GuideCard(
+          icon: Icons.verified_user_rounded,
+          title: 'Prevention Methods',
+          items: [
+            'Use unique 12+ character passphrases with a password manager and enable 2FA.',
+            'Download apps only from official stores and keep your OS and browser updated.',
+            'Verify urgent calls or messages independently using official apps or printed numbers.',
+            'Set social media privacy controls, watermark ID copies, and avoid banking on public Wi-Fi.',
+          ],
+          accentColor: AppColors.secondaryBlue,
+          backgroundColor: AppColors.skyTint,
+        ),
+        SizedBox(height: 12),
+        _GuideCard(
+          icon: Icons.gavel_rounded,
+          title: 'Recommended Lawful Actions',
+          items: [
+            'Stop contact immediately and do not pay extra "recovery" or ransom fees.',
+            'Capture unedited screenshots with URLs, sender numbers, timestamps, and UTR receipts.',
+            'Freeze compromised cards/accounts through your official bank app or helpline.',
+            'Report promptly to 1930 / cybercrime.gov.in (India) or your local cybercrime authority.',
+          ],
+          accentColor: AppColors.successGreen,
+          backgroundColor: AppColors.successBg,
+        ),
+      ],
     );
   }
 
@@ -316,6 +380,85 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
           accentColor: AppColors.warningAmber,
         ),
       ],
+    );
+  }
+}
+
+class _GuideCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final List<String> items;
+  final Color accentColor;
+  final Color backgroundColor;
+
+  const _GuideCard({
+    required this.icon,
+    required this.title,
+    required this.items,
+    required this.accentColor,
+    required this.backgroundColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: backgroundColor,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(icon, color: accentColor, size: 20),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            ...items.map(
+              (item) => Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Container(
+                        width: 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: accentColor,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        item,
+                        style: const TextStyle(fontSize: 13.5, height: 1.42),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
