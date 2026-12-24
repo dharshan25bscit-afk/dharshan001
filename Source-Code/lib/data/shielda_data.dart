@@ -329,6 +329,51 @@ class ShieldaData {
       ],
     ),
     CyberTopic(
+      id: 'social_media_privacy',
+      title: 'Social Media Privacy & Sharing',
+      category: 'Privacy',
+      shortSummary: 'Control profile privacy, protect your online identity, and share responsibly.',
+      explanation:
+          'What you post online can remain visible or copied long after you share it. Managing privacy settings, securing your accounts, protecting your online identity, and practicing responsible sharing keep both you and the people around you safer.',
+      readTime: '4 min read',
+      icon: Icons.share_rounded,
+      keyPoints: [
+        'Social Media Privacy: Switch accounts to private where appropriate, restrict who can view your posts, phone number, email, and friend list, and turn off unnecessary location sharing.',
+        'Account Security: Use a strong unique password, enable two-factor authentication (2FA), check "Active Sessions" regularly, and remove unfamiliar third-party apps.',
+        'Online Identity: Protect your name, photos, and ID documents from misuse. Avoid posting personal details like home address, school/work routine, or government ID numbers.',
+        'Responsible Sharing: Pause before posting — ask for consent before sharing photos of others, verify news before forwarding, and avoid spreading rumors or private chats.',
+      ],
+      lawfulNextSteps: [
+        'Review and tighten privacy settings across all active social media accounts.',
+        'If someone shares your private photo or information without consent, capture screenshots with URLs and timestamps.',
+        'Use the platform’s official privacy or impersonation reporting form to request removal.',
+        'If harassment, blackmail, or identity misuse occurs, report it calmly to local authorities or the cybercrime portal.',
+      ],
+      avoidList: [
+        'Do not post boarding passes, ID cards, house keys, or real-time vacation locations publicly.',
+        'Do not accept friend requests or click links from suspicious unknown profiles.',
+        'Do not forward unverified rumors, manipulated images, or private messages.',
+      ],
+      legalNote:
+          'Sharing private information or images without consent, impersonating others, or spreading harmful false content can carry legal consequences. Respecting privacy and consent protects everyone online.',
+      examples: [
+        TopicExample(
+          title: 'Oversharing Travel or Location Info',
+          scenario:
+              'Posting a photo of your boarding pass or tagging your real-time location while away from home on a public profile.',
+          warningSigns: 'Visible barcode/booking reference, public audience setting, personal schedule exposed.',
+          lawfulStep: 'Share travel photos after returning home, blur sensitive details, and limit posts to trusted friends.',
+        ),
+        TopicExample(
+          title: 'Posting Someone Else’s Photo Without Consent',
+          scenario:
+              'A classmate takes a candid photo or private chat screenshot and shares it in a public group to mock another person.',
+          warningSigns: 'Missing consent, identifiable face or private message, potential humiliation or harassment.',
+          lawfulStep: 'Ask for it to be removed peacefully, save evidence if it is abusive, and report privacy violations on the platform.',
+        ),
+      ],
+    ),
+    CyberTopic(
       id: 'evidence_preservation',
       title: 'Digital Evidence & Reporting',
       category: 'Legal Basics',
