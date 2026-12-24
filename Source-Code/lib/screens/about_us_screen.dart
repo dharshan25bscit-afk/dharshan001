@@ -82,7 +82,7 @@ class AboutUsScreen extends StatelessWidget {
 
                 const SizedBox(height: 18),
 
-                const SectionHeader(title: 'Our Mission'),
+                const SectionHeader(title: 'Purpose'),
                 const SizedBox(height: 8),
                 Card(
                   child: Padding(
@@ -103,24 +103,67 @@ class AboutUsScreen extends StatelessWidget {
 
                 const SizedBox(height: 18),
 
-                const SectionHeader(title: 'What SHIELDA Offers'),
+                const SectionHeader(title: 'Objectives'),
+                const SizedBox(height: 8),
+                const _AboutItem(
+                  icon: Icons.visibility_rounded,
+                  title: 'Build Risk Awareness',
+                  subtitle: 'Help users recognize phishing, scams, malware, identity theft, and online harassment early.',
+                ),
+                const SizedBox(height: 10),
+                const _AboutItem(
+                  icon: Icons.gavel_rounded,
+                  title: 'Promote Lawful Action',
+                  subtitle: 'Guide users on preserving digital evidence safely and reporting through official channels.',
+                ),
+                const SizedBox(height: 10),
+                const _AboutItem(
+                  icon: Icons.school_rounded,
+                  title: 'Encourage Safe Digital Habits',
+                  subtitle: 'Strengthen everyday password privacy, MFA, browsing, and social media sharing practices.',
+                ),
+
+                const SizedBox(height: 18),
+
+                const SectionHeader(title: 'Key Features'),
                 const SizedBox(height: 8),
                 const _AboutItem(
                   icon: Icons.menu_book_rounded,
-                  title: 'Topic-Based Explanations',
-                  subtitle: 'Structured lessons paired with real-world examples and warning signs.',
+                  title: 'Topic-Based Explanations & Examples',
+                  subtitle: 'Structured lessons paired with real-world scenarios, warning signs, and lawful steps.',
                 ),
                 const SizedBox(height: 10),
                 const _AboutItem(
                   icon: Icons.quiz_rounded,
-                  title: 'Concept Testing',
-                  subtitle: 'Scenario-based quizzes with instant feedback to reinforce safer habits.',
+                  title: 'Knowledge Assessment & Progress Tracker',
+                  subtitle: '15-question quiz with instant explanations, score history, completed topics, and achievement badges.',
                 ),
                 const SizedBox(height: 10),
                 const _AboutItem(
                   icon: Icons.shield_rounded,
-                  title: 'Concise Offline Reference',
-                  subtitle: 'An accessible emergency checklist, glossary, and official helplines.',
+                  title: 'Concise Offline Reference & FAQ',
+                  subtitle: 'Quick Guide, emergency checklist, glossary, India reporting guide, helplines, and FAQs.',
+                ),
+
+                const SizedBox(height: 18),
+
+                const SectionHeader(title: 'Importance of SHIELDA'),
+                const SizedBox(height: 8),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      'As online banking, social media, and digital services grow, anyone can be '
+                      'targeted by scams or cyber threats. SHIELDA puts calm, structured, and '
+                      'offline-accessible legal awareness in users’ pockets—reducing mistakes '
+                      'under pressure and empowering safer, more informed digital citizens.',
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.55,
+                        color: isDark ? Colors.white.withValues(alpha: 0.88) : AppColors.slateText,
+                      ),
+                    ),
+                  ),
                 ),
 
                 const SizedBox(height: 18),
