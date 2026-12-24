@@ -38,6 +38,9 @@ class ProgressStore extends ChangeNotifier {
   static const _bestQuizTotalKey = 'best_quiz_total';
   static const _quizHistoryKey = 'quiz_history';
   static const _darkModeKey = 'dark_mode_enabled';
+  static const _userNameKey = 'user_name';
+  static const _userEmailKey = 'user_email';
+  static const _isSignedInKey = 'is_signed_in';
 
   SharedPreferences? _prefs;
 
@@ -48,6 +51,9 @@ class ProgressStore extends ChangeNotifier {
   int _bestQuizTotal = 0;
   List<QuizAttempt> _quizHistory = [];
   bool _isDarkMode = false;
+  String? _userName;
+  String? _userEmail;
+  bool _isSignedIn = false;
 
   Set<String> get completedTopics => Set.unmodifiable(_completedTopics);
   Set<String> get bookmarkedTopics => Set.unmodifiable(_bookmarkedTopics);
@@ -57,6 +63,9 @@ class ProgressStore extends ChangeNotifier {
   List<QuizAttempt> get quizHistory => List.unmodifiable(_quizHistory);
   int get quizAttemptsCount => _quizHistory.length;
   bool get isDarkMode => _isDarkMode;
+  String? get userName => _userName;
+  String? get userEmail => _userEmail;
+  bool get isSignedIn => _isSignedIn;
 
   Future<void> load() async {
     _prefs = await SharedPreferences.getInstance();
@@ -71,6 +80,9 @@ class ProgressStore extends ChangeNotifier {
         .whereType<QuizAttempt>()
         .toList();
     _isDarkMode = _prefs?.getBool(_darkModeKey) ?? false;
+    _userName = _prefs?.getString(_userNameKey);
+    _userEmail = _prefs?.getString(_userEmailKey);
+    _isSignedIn = _prefs?.getBool(_isSignedInKey) ?? false;
     notifyListeners();
   }
 
@@ -147,5 +159,26 @@ class ProgressStore extends ChangeNotifier {
     _isDarkMode = !_isDarkMode;
     notifyListeners();
     await _prefs?.setBool(_darkModeKey, _isDarkMode);
+  }
+
+  Future<void> signIn({required String email, String? username}) async {
+    _userEmail = email.trim();
+    if (username != null && username.trim().isNotEmpty) {
+      _userName = username.trim();
+      await _prefs?.setString(_userNameKey, _userName!);
+    } else if (_userName == null || _userName!.isEmpty) {
+      _userName = email.trim().split('@').first;
+      await _prefs?.setString(_userNameKey, _userName!);
+    }
+    _isSignedIn = true;
+    await _prefs?.setString(_userEmailKey, _userEmail!);
+    await _prefs?.setBool(_isSignedInKey, true);
+    notifyListeners();
+  }
+
+  Future<void> signOut() async {
+    _isSignedIn = false;
+    await _prefs?.setBool(_isSignedInKey, false);
+    notifyListeners();
   }
 }

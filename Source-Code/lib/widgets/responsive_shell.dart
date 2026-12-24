@@ -8,6 +8,7 @@ import '../screens/safety_tips_screen.dart';
 import '../screens/quiz_screen.dart';
 import '../screens/reference_screen.dart';
 import '../screens/about_us_screen.dart';
+import '../screens/auth_screen.dart';
 import '../theme/app_theme.dart';
 import 'common_widgets.dart';
 
@@ -94,6 +95,14 @@ class _ResponsiveShellState extends State<ResponsiveShell> {
     _scaffoldKey.currentState?.openDrawer();
   }
 
+  void _openAuth() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => AuthScreen(store: widget.store),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final isWide = MediaQuery.sizeOf(context).width >= 760;
@@ -174,14 +183,30 @@ class _ResponsiveShellState extends State<ResponsiveShell> {
                             alignment: Alignment.bottomCenter,
                             child: Padding(
                               padding: const EdgeInsets.only(bottom: 16, top: 8),
-                              child: IconButton(
-                                tooltip: widget.store.isDarkMode ? 'Light theme' : 'Dark theme',
-                                onPressed: widget.store.toggleDarkMode,
-                                icon: Icon(
-                                  widget.store.isDarkMode
-                                      ? Icons.light_mode_rounded
-                                      : Icons.dark_mode_outlined,
-                                ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  IconButton(
+                                    tooltip: widget.store.isSignedIn
+                                        ? 'Signed in as ${widget.store.userName}'
+                                        : 'Login / Register',
+                                    onPressed: _openAuth,
+                                    icon: Icon(
+                                      widget.store.isSignedIn
+                                          ? Icons.account_circle_rounded
+                                          : Icons.account_circle_outlined,
+                                    ),
+                                  ),
+                                  IconButton(
+                                    tooltip: widget.store.isDarkMode ? 'Light theme' : 'Dark theme',
+                                    onPressed: widget.store.toggleDarkMode,
+                                    icon: Icon(
+                                      widget.store.isDarkMode
+                                          ? Icons.light_mode_rounded
+                                          : Icons.dark_mode_outlined,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
@@ -301,6 +326,26 @@ class _ResponsiveShellState extends State<ResponsiveShell> {
                 ),
               ),
               const Divider(height: 1),
+              ListTile(
+                leading: Icon(
+                  widget.store.isSignedIn
+                      ? Icons.logout_rounded
+                      : Icons.login_rounded,
+                ),
+                title: Text(
+                  widget.store.isSignedIn
+                      ? 'Sign Out (${widget.store.userName})'
+                      : 'Login / Register',
+                ),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  if (widget.store.isSignedIn) {
+                    widget.store.signOut();
+                  } else {
+                    _openAuth();
+                  }
+                },
+              ),
               ListTile(
                 leading: Icon(
                   widget.store.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_outlined,
