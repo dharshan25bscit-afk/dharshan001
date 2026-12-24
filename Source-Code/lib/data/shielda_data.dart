@@ -688,6 +688,71 @@ class ShieldaData {
       correctIndex: 2,
       explanation: 'Taking the law into your own hands through unauthorized access is illegal. Always use official reporting channels.',
     ),
+    QuizQuestion(
+      id: 'q11',
+      topicId: 'password_security',
+      question: 'Why is a password manager helpful for cyber safety?',
+      options: [
+        'It posts your passwords to a public cloud so you never forget them.',
+        'It creates and stores unique strong passwords in an encrypted vault.',
+        'It lets you use "123456" safely on every site.',
+        'It disables two-factor authentication automatically.',
+      ],
+      correctIndex: 1,
+      explanation: 'A trusted password manager keeps unique, complex passwords encrypted so you only need to remember one strong master passphrase.',
+    ),
+    QuizQuestion(
+      id: 'q12',
+      topicId: 'online_scams',
+      question: 'An ad offers a brand-new phone at 80% off on a misspelled website asking only for direct UPI transfer. What is the safest choice?',
+      options: [
+        'Pay immediately before the deal expires.',
+        'Share your card CVV instead of UPI.',
+        'Close the site and shop only on official, verified apps or websites.',
+        'Send the link to friends asking them to try paying first.',
+      ],
+      correctIndex: 2,
+      explanation: 'Unrealistic discounts, misspelled domains, and limited payment options are classic signs of fake shopping websites.',
+    ),
+    QuizQuestion(
+      id: 'q13',
+      topicId: 'social_media_privacy',
+      question: 'Which social media habit best protects your privacy?',
+      options: [
+        'Posting photos of your boarding pass and ID card publicly.',
+        'Sharing your live home location with everyone.',
+        'Keeping accounts private and asking consent before posting others’ photos.',
+        'Accepting every friend request from unknown profiles.',
+      ],
+      correctIndex: 2,
+      explanation: 'Limiting visibility, avoiding oversharing sensitive documents, and respecting consent protect both your identity and others’ privacy.',
+    ),
+    QuizQuestion(
+      id: 'q14',
+      topicId: 'malware_protection',
+      question: 'Your computer screen suddenly locks and demands payment to unlock your files (ransomware). What should you do?',
+      options: [
+        'Pay the ransom immediately.',
+        'Disconnect from the internet, do not pay, preserve a photo for evidence, and seek IT/cybercrime help.',
+        'Forward the infected files to coworkers.',
+        'Ignore it and keep downloading unknown apps.',
+      ],
+      correctIndex: 1,
+      explanation: 'Paying ransom does not guarantee file recovery. Disconnecting limits spread and reporting helps authorities investigate.',
+    ),
+    QuizQuestion(
+      id: 'q15',
+      topicId: 'suspicious_links_sources',
+      question: 'What does a padlock icon (HTTPS) on a website address bar guarantee?',
+      options: [
+        'The website is 100% honest and cannot be a scam.',
+        'The connection is encrypted, though you must still verify the actual domain name.',
+        'Your password can safely be shared with anyone.',
+        'The site is owned by the government.',
+      ],
+      correctIndex: 1,
+      explanation: 'Scam sites can also use HTTPS. Always check the real spelling of the domain name before entering sensitive details.',
+    ),
   ];
 
   static const List<ReferenceItem> referenceItems = [
