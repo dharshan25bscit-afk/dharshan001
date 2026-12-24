@@ -374,6 +374,53 @@ class ShieldaData {
       ],
     ),
     CyberTopic(
+      id: 'malware_protection',
+      title: 'Malware, Viruses & Ransomware',
+      category: 'Security',
+      shortSummary: 'Understand malware, viruses, spyware, and ransomware with simple prevention steps.',
+      explanation:
+          'Malware (malicious software) is an umbrella term for harmful apps or files designed to damage devices, steal data, or demand money. Knowing the basic types—viruses, spyware, and ransomware—helps you avoid risky downloads and respond safely if infected.',
+      readTime: '4 min read',
+      icon: Icons.bug_report_rounded,
+      keyPoints: [
+        'Malware: Any software built to harm, spy on, or take control of a phone, tablet, or computer without your permission.',
+        'Viruses: Harmful programs that attach to files or apps and spread when you open or share them, slowing down or corrupting your device.',
+        'Spyware: Secret software that quietly monitors your activity—such as keystrokes, passwords, messages, or location—without your knowledge.',
+        'Ransomware: Software that locks your files or device and demands money (a ransom) to unlock them.',
+        'Prevention: Install apps only from official stores, keep your OS updated, avoid unknown .apk/.zip attachments, and back up important files regularly.',
+      ],
+      lawfulNextSteps: [
+        'Disconnect the affected device from Wi-Fi and mobile data immediately to stop spreading or data theft.',
+        'Do not pay a ransom—payment does not guarantee your files will be returned.',
+        'Run a scan with trusted security software or seek help from a qualified technician.',
+        'Using a separate clean device, change critical passwords (email, banking) and enable 2FA.',
+        'If data theft, extortion, or financial loss occurred, capture screenshots/notes and report to the official cybercrime portal.',
+      ],
+      avoidList: [
+        'Do not install cracked apps, pirated software, or .apk files sent via chat links.',
+        'Do not click pop-ups claiming "Your phone has a virus — download this cleaner now."',
+        'Do not ignore sudden battery drain, overheating, or unfamiliar apps appearing on your device.',
+      ],
+      legalNote:
+          'Spreading malware, installing spyware on someone else’s device without consent, or extorting victims via ransomware are serious criminal offences. Keep screenshots of ransom notes and suspicious links as evidence.',
+      examples: [
+        TopicExample(
+          title: 'Fake Wedding Card or App (.apk) Scam',
+          scenario:
+              'An unknown number sends a message asking you to download "Invite.apk" or a "Reward App" outside the official app store.',
+          warningSigns: 'File ends in .apk or .zip, unknown sender, app asks for SMS/accessibility permissions.',
+          lawfulStep: 'Delete the message without opening the file. If installed, turn off internet, uninstall the app, and change passwords from a clean device.',
+        ),
+        TopicExample(
+          title: 'Ransomware Lock Screen',
+          scenario:
+              'Your computer displays a warning saying all your documents are encrypted and demands payment within 24 hours.',
+          warningSigns: 'Sudden locked files with strange extensions, countdown timer, payment demand in crypto or gift cards.',
+          lawfulStep: 'Disconnect from the network, take a photo of the message for evidence, do not pay, and consult IT support and cybercrime authorities.',
+        ),
+      ],
+    ),
+    CyberTopic(
       id: 'evidence_preservation',
       title: 'Digital Evidence & Reporting',
       category: 'Legal Basics',
