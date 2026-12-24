@@ -1,0 +1,509 @@
+import 'package:flutter/material.dart';
+import '../models/cyber_models.dart';
+
+class ShieldaData {
+  static const List<String> dailyTips = [
+    'Never share your OTP, PIN, or CVV with anyone — real banks and officials never ask for them over calls or messages.',
+    'Before reacting to an urgent threat or prize message, pause and verify directly using an official phone number or website.',
+    'If you suspect a cybercrime, take clear screenshots with timestamps before blocking or deleting anything.',
+    'Use strong, unique passwords and enable two-factor authentication (2FA) on email, banking, and social accounts.',
+    'Report suspected online financial fraud immediately so authorities and banks have the best chance to freeze funds.',
+  ];
+
+  static const List<CyberTopic> topics = [
+    CyberTopic(
+      id: 'phishing',
+      title: 'Phishing & Fake Messages',
+      category: 'Scams',
+      shortSummary: 'Spot deceptive SMS, emails, and links trying to steal your credentials.',
+      explanation:
+          'Phishing is when scammers pretend to be trusted organizations — such as a bank, delivery service, utility provider, or government office — to trick you into clicking a harmful link or revealing passwords, OTPs, or card details. They often use urgency, fear, or tempting rewards to rush your decision.',
+      readTime: '3 min read',
+      icon: Icons.phishing_rounded,
+      keyPoints: [
+        'Check the sender address or phone number closely for subtle misspellings.',
+        'Urgent threats like "account blocked in 2 hours" are classic pressure tactics.',
+        'Hover over or inspect links before tapping — avoid shortened or unfamiliar domains.',
+        'Legitimate institutions do not ask for passwords or OTPs via SMS or chat.',
+      ],
+      lawfulNextSteps: [
+        'Do not click the link, reply, or share any personal details.',
+        'Capture screenshots showing the sender number/email, full message, and URL.',
+        'Verify the claim independently by calling the official customer care number.',
+        'Report phishing messages to your email provider, telecom carrier, or national cybercrime portal.',
+      ],
+      avoidList: [
+        'Do not open unexpected attachments (.apk, .zip, or unknown PDFs).',
+        'Do not forward scam messages to friends or family groups.',
+        'Do not pay any "verification" or "unlocking" fee.',
+      ],
+      legalNote:
+          'Impersonation to cheat or steal data via electronic messages is a punishable cyber offence in most jurisdictions. Preserving unmodified screenshots helps law enforcement trace the sender.',
+      examples: [
+        TopicExample(
+          title: 'Urgent Bank KYC Text',
+          scenario:
+              'You receive an SMS saying your bank account will be frozen tonight unless you update KYC through a short web link.',
+          warningSigns: 'Generic greeting, personal mobile number sender, non-bank web address, tight deadline.',
+          lawfulStep: 'Ignore the link, log in only via your official bank app, and report the sender as spam/phishing.',
+        ),
+        TopicExample(
+          title: 'Fake Parcel Delivery Fee',
+          scenario:
+              'A message claims a courier could not deliver your package and requests a small redelivery fee via card entry.',
+          warningSigns: 'No matching order, unfamiliar tracking link, request for card CVV and OTP.',
+          lawfulStep: 'Check your actual shopping app directly; if you entered card details, block the card immediately and notify your bank.',
+        ),
+      ],
+    ),
+    CyberTopic(
+      id: 'financial_fraud',
+      title: 'Online Financial Fraud',
+      category: 'Payments',
+      shortSummary: 'Respond quickly and lawfully to unauthorized UPI, card, or bank transfers.',
+      explanation:
+          'Online financial fraud includes unauthorized bank transfers, fake UPI collect requests, card skimming, investment scams, and loan-app extortion. Fast, calm action matters most because banks and cybercrime cells can often freeze suspicious funds when notified promptly.',
+      readTime: '4 min read',
+      icon: Icons.account_balance_wallet_rounded,
+      keyPoints: [
+        'Remember: you NEVER need to enter your UPI PIN to receive money.',
+        'Be cautious of screen-sharing apps requested during "refund" or "support" calls.',
+        'Keep daily transaction limits reasonable and turn on instant SMS/email alerts.',
+        'Always verify QR codes and payee names before confirming payments.',
+      ],
+      lawfulNextSteps: [
+        'Contact your bank or payment app immediately to freeze the account or block the card.',
+        'Call the national cybercrime financial fraud helpline (e.g., 1930 in India) right away.',
+        'File a formal written complaint on the official cybercrime portal with transaction IDs.',
+        'Save bank statements, UTR/reference numbers, call logs, and chat screenshots.',
+      ],
+      avoidList: [
+        'Do not pay additional money to "recover" a lost amount — recovery scams target victims twice.',
+        'Do not install remote-access apps like AnyDesk or TeamViewer for strangers.',
+        'Do not delete messages or call records before filing a complaint.',
+      ],
+      legalNote:
+          'Unauthorized debit reports made promptly strengthen consumer protection claims under banking guidelines. Keep every complaint acknowledgement number safely.',
+      examples: [
+        TopicExample(
+          title: 'Marketplace QR Code Trick',
+          scenario:
+              'A buyer offers to pay instantly for your used item and sends a QR code saying "scan and enter PIN to receive payment".',
+          warningSigns: 'Entering a PIN or accepting a collect request always sends money OUT of your account.',
+          lawfulStep: 'Decline the request, stop communication, and report the account on the marketplace platform.',
+        ),
+        TopicExample(
+          title: 'Fake Customer Support Call',
+          scenario:
+              'After searching a helpline online, a caller asks you to install a support app to process a refund.',
+          warningSigns: 'Unverified phone number found in ads or comments, request for screen sharing.',
+          lawfulStep: 'Disconnect immediately, uninstall any unknown app, change banking PINs, and call the bank number printed on your card.',
+        ),
+      ],
+    ),
+    CyberTopic(
+      id: 'identity_theft',
+      title: 'Identity Theft & Impersonation',
+      category: 'Privacy',
+      shortSummary: 'Protect your name, photos, and ID documents from misuse online.',
+      explanation:
+          'Identity theft occurs when someone uses your personal information — such as government ID numbers, photos, phone number, or social media profile — to impersonate you, open fake accounts, borrow money, or deceive your contacts.',
+      readTime: '3 min read',
+      icon: Icons.badge_rounded,
+      keyPoints: [
+        'Avoid posting photos of ID cards, boarding passes, or financial documents online.',
+        'Watermark ID copies with the purpose and date when submitting them legally.',
+        'Enable privacy controls on social media so strangers cannot easily harvest photos.',
+        'Periodically review your credit report and linked email/phone accounts.',
+      ],
+      lawfulNextSteps: [
+        'Document the fake profile URL, username, screenshots, and any messages sent in your name.',
+        'Warn close friends and family through your verified account not to send money.',
+        'Use the platform’s official impersonation reporting form with proof of identity if requested.',
+        'File a cybercrime complaint if financial fraud, defamation, or ID misuse occurs.',
+      ],
+      avoidList: [
+        'Do not confront or threaten the impersonator publicly — it can escalate or erase evidence.',
+        'Do not upload unredacted government IDs to untrusted websites or unknown WhatsApp numbers.',
+        'Do not ignore alerts about unknown loan inquiries or password resets.',
+      ],
+      legalNote:
+          'Dishonestly using another person’s electronic identity, password, or unique identification feature is generally prohibited under cyber law. Official URLs and timestamps are vital evidence.',
+      examples: [
+        TopicExample(
+          title: 'Cloned Social Media Account',
+          scenario:
+              'A stranger copies your name and profile photo and messages your contacts asking for emergency cash.',
+          warningSigns: 'Slightly altered username, few posts, urgent money request from a "new account".',
+          lawfulStep: 'Save screenshots and the profile URL, ask friends to report the account, and submit an official impersonation report.',
+        ),
+      ],
+    ),
+    CyberTopic(
+      id: 'cyberbullying',
+      title: 'Harassment & Cyberbullying',
+      category: 'Safety',
+      shortSummary: 'Know safe, calm, and lawful responses to online abuse or threats.',
+      explanation:
+          'Online harassment includes repeated abusive messages, threats, doxxing (sharing private information without consent), stalking, or non-consensual sharing of private images. You are not required to tolerate abuse or handle it alone.',
+      readTime: '4 min read',
+      icon: Icons.shield_outlined,
+      keyPoints: [
+        'Keep interactions off platforms where safety controls are weak when you feel unsafe.',
+        'Your safety and mental well-being come first — mute or restrict accounts promptly.',
+        'Do not retaliate with insults or threats, as that can complicate legal review.',
+        'Trustworthy adults, workplace HR, or campus cells can also help document incidents.',
+      ],
+      lawfulNextSteps: [
+        'Preserve full screenshots including usernames, profile links, messages, and dates.',
+        'Use built-in platform tools to report harassment, threats, or non-consensual images.',
+        'Block the account after capturing evidence so abuse cannot continue.',
+        'Contact local law enforcement or the cybercrime portal for threats, blackmail, or stalking.',
+      ],
+      avoidList: [
+        'Do not pay extortionists or blackmailers — payment rarely stops demands.',
+        'Do not engage in prolonged arguments with abusive accounts.',
+        'Do not permanently delete chats before backing up screenshots safely.',
+      ],
+      legalNote:
+          'Cyberstalking, criminal intimidation, and sharing intimate images without consent are serious offences. Always save original URLs and metadata where possible.',
+      examples: [
+        TopicExample(
+          title: 'Coordinated Hate Messages',
+          scenario:
+              'Multiple unfamiliar accounts begin sending insulting comments and posting your phone number on a public post.',
+          warningSigns: 'Repeated targeting, exposure of private contact info (doxxing), threats.',
+          lawfulStep: 'Switch account to private, capture evidence of offending accounts, report for doxxing/harassment, and inform a trusted person or authority.',
+        ),
+      ],
+    ),
+    CyberTopic(
+      id: 'account_security',
+      title: 'Account Hacking & Privacy',
+      category: 'Security',
+      shortSummary: 'Recover compromised accounts and lock down weak digital habits.',
+      explanation:
+          'Accounts get compromised most often through reused passwords, phishing links, weak PINs, or connecting malicious third-party apps. Recognizing early warning signs lets you lock out intruders before serious harm occurs.',
+      readTime: '3 min read',
+      icon: Icons.lock_outline_rounded,
+      keyPoints: [
+        'Use a unique passphrase of at least 12 characters for every critical account.',
+        'Prefer authenticator-app 2FA over SMS whenever available.',
+        'Check "Active Sessions" or "Logged-in Devices" regularly in your security settings.',
+        'Keep your phone OS and apps updated to patch known vulnerabilities.',
+      ],
+      lawfulNextSteps: [
+        'Reset your password immediately starting with your primary email account.',
+        'Use "Log out of all devices" and revoke unfamiliar third-party app permissions.',
+        'Enable two-factor authentication and update recovery email/phone numbers.',
+        'Notify contacts if spam was sent from your account, and report unauthorized access if loss occurred.',
+      ],
+      avoidList: [
+        'Do not use the same password across email, social media, and banking.',
+        'Do not save passwords in plain unencrypted notes or share them over chat.',
+        'Do not ignore "New login from unknown location" emails.',
+      ],
+      legalNote:
+          'Unauthorized access to someone else’s computer system or account is a punishable offence. Save login alert emails with IP addresses and timestamps for your complaint.',
+      examples: [
+        TopicExample(
+          title: 'Unknown Login Alert',
+          scenario:
+              'You receive an email alerting you that your primary email was signed in from another city you did not visit.',
+          warningSigns: 'Unrecognized device/location, sudden password reset emails for linked apps.',
+          lawfulStep: 'Open the official app directly (not the email link), change the password, terminate unknown sessions, and turn on 2FA.',
+        ),
+      ],
+    ),
+    CyberTopic(
+      id: 'evidence_preservation',
+      title: 'Digital Evidence & Reporting',
+      category: 'Legal Basics',
+      shortSummary: 'Learn what information to preserve before filing an official complaint.',
+      explanation:
+          'Good awareness does not stop at prevention. Knowing how to collect clear, honest, and unmodified records helps banks, platforms, and law enforcement investigate incidents faster and more accurately.',
+      readTime: '3 min read',
+      icon: Icons.fact_check_rounded,
+      keyPoints: [
+        'Write a short timeline of events while details are still fresh in your memory.',
+        'Capture full-screen screenshots showing date, time, sender handle, and URL.',
+        'Keep original files, PDFs, emails, and transaction receipts without cropping or editing.',
+        'Store backup copies of evidence in a safe folder or cloud drive.',
+      ],
+      lawfulNextSteps: [
+        'Organize evidence in order: incident summary, screenshots, payment proofs, and ID copy.',
+        'Submit through official government cybercrime portals or visit the nearest police station.',
+        'Note down the complaint acknowledgement number and assigned officer contact if given.',
+        'Follow up calmly through official channels and consult a qualified lawyer for legal advice.',
+      ],
+      avoidList: [
+        'Do not edit, filter, or annotate the only copy of an evidence screenshot.',
+        'Do not attempt to "hack back" or track suspects illegally — it can put you in legal trouble.',
+        'Do not rely on unofficial third-party agents promising guaranteed recovery for a fee.',
+      ],
+      legalNote:
+          'Educational information in SHIELDA is for general legal awareness only and does not constitute formal legal advice. Always verify current procedures with official authorities or a qualified lawyer.',
+      examples: [
+        TopicExample(
+          title: 'Building a Clean Incident File',
+          scenario:
+              'After falling victim to a fake job deposit scam, you need to submit proof to the cybercrime portal.',
+          warningSigns: 'Cropped screenshots without phone numbers or missing transaction IDs slow down review.',
+          lawfulStep: 'Collect full chat screenshots, job offer PDF, bank UTR receipts, and phone numbers into one chronological summary before filing.',
+        ),
+      ],
+    ),
+  ];
+
+  static const List<QuizQuestion> quizQuestions = [
+    QuizQuestion(
+      id: 'q1',
+      topicId: 'phishing',
+      question: 'You get an SMS saying "Your bank account will be blocked in 1 hour. Click here to update KYC." What is the safest action?',
+      options: [
+        'Click the link quickly so your account stays open.',
+        'Ignore the link and verify directly through your official bank app or helpline.',
+        'Reply asking the sender to confirm their employee ID.',
+        'Forward the link to friends to see if it works for them.',
+      ],
+      correctIndex: 1,
+      explanation: 'Urgent threats and unverified links are classic phishing signs. Always verify directly using official channels.',
+    ),
+    QuizQuestion(
+      id: 'q2',
+      topicId: 'financial_fraud',
+      question: 'When someone sends you a QR code to "receive money" on a payment app, what happens if you enter your UPI PIN?',
+      options: [
+        'Money is deposited safely into your account.',
+        'It verifies your bank identity without moving money.',
+        'Money is deducted FROM your account.',
+        'The QR code expires automatically.',
+      ],
+      correctIndex: 2,
+      explanation: 'You never need to enter a PIN or approve a collect request to receive money — entering your PIN authorizes sending money out.',
+    ),
+    QuizQuestion(
+      id: 'q3',
+      topicId: 'financial_fraud',
+      question: 'What should you do FIRST after noticing an unauthorized online bank transfer?',
+      options: [
+        'Wait a few days to see if the money returns.',
+        'Contact your bank and cybercrime helpline immediately to freeze funds and report it.',
+        'Pay a stranger online who claims they can hack the money back.',
+        'Delete the transaction SMS to stop worrying.',
+      ],
+      correctIndex: 1,
+      explanation: 'Speed matters. Promptly notifying your bank and the official cybercrime helpline maximizes the chance of freezing the transferred funds.',
+    ),
+    QuizQuestion(
+      id: 'q4',
+      topicId: 'identity_theft',
+      question: 'A stranger creates a fake social media profile using your photo and asks your friends for money. What should you do?',
+      options: [
+        'Argue with the fake account publicly in the comments.',
+        'Ignore it completely and hope it goes away.',
+        'Save screenshots and the profile URL, warn contacts, and file an impersonation report.',
+        'Create another fake account to impersonate them back.',
+      ],
+      correctIndex: 2,
+      explanation: 'Preserving evidence (URLs + screenshots), alerting contacts, and using official reporting tools is the safe, lawful response.',
+    ),
+    QuizQuestion(
+      id: 'q5',
+      topicId: 'cyberbullying',
+      question: 'If someone threatens you online or shares your private information without consent, why should you avoid deleting the messages immediately?',
+      options: [
+        'Deleting messages breaks your internet connection.',
+        'Unmodified screenshots and records are important evidence for reporting.',
+        'Law enforcement requires you to keep chatting with the abuser.',
+        'It helps the sender apologize later.',
+      ],
+      correctIndex: 1,
+      explanation: 'Capture clear, unedited screenshots (with usernames, URLs, and dates) before blocking or muting the account.',
+    ),
+    QuizQuestion(
+      id: 'q6',
+      topicId: 'account_security',
+      question: 'Which habit BEST protects your primary email account from being taken over?',
+      options: [
+        'Using the same short password across every website.',
+        'Writing your password in your public bio.',
+        'Using a unique strong passphrase plus two-factor authentication (2FA).',
+        'Disabling login alerts to avoid notifications.',
+      ],
+      correctIndex: 2,
+      explanation: 'A unique passphrase stops credential-stuffing attacks, and 2FA blocks logins even if a password is leaked.',
+    ),
+    QuizQuestion(
+      id: 'q7',
+      topicId: 'evidence_preservation',
+      question: 'Which of the following is the BEST way to preserve digital evidence before filing a cybercrime complaint?',
+      options: [
+        'Crop out the sender phone number and dates to make images neat.',
+        'Keep full, unedited screenshots, transaction IDs, URLs, and a brief timeline.',
+        'Hire an anonymous person online to trace the scammer.',
+        'Only remember the incident verbally with no saved records.',
+      ],
+      correctIndex: 1,
+      explanation: 'Complete, unedited evidence with timestamps, sender details, and payment references helps authorities investigate effectively.',
+    ),
+    QuizQuestion(
+      id: 'q8',
+      topicId: 'phishing',
+      question: 'A caller pretending to be "tech support" asks you to install a screen-sharing app to fix a refund. What should you do?',
+      options: [
+        'Install the app but hide your gallery.',
+        'Share your OTP only after installing the app.',
+        'Hang up immediately and call the official support number from the company website or card.',
+        'Give them temporary access to your email.',
+      ],
+      correctIndex: 2,
+      explanation: 'Scammers use remote-access apps to view OTPs and control your banking apps. Official support will never demand this.',
+    ),
+    QuizQuestion(
+      id: 'q9',
+      topicId: 'identity_theft',
+      question: 'What is a smart precaution when submitting a photocopy or scan of your ID document for a lawful purpose?',
+      options: [
+        'Post it publicly so you have a cloud backup.',
+        'Add a watermark noting the purpose and date it is shared.',
+        'Send your PIN along with the ID card.',
+        'Use the exact same unlabeled copy for every unknown request.',
+      ],
+      correctIndex: 1,
+      explanation: 'Adding a purpose and date watermark reduces the risk of your ID copy being reused fraudulently elsewhere.',
+    ),
+    QuizQuestion(
+      id: 'q10',
+      topicId: 'evidence_preservation',
+      question: 'Should you ever attempt to "hack back" into a scammer’s account to recover your stolen money or data?',
+      options: [
+        'Yes, it is always encouraged.',
+        'Only if you watch a tutorial video first.',
+        'No — unauthorized access is unlawful and can expose you to legal trouble.',
+        'Yes, if you use a different device.',
+      ],
+      correctIndex: 2,
+      explanation: 'Taking the law into your own hands through unauthorized access is illegal. Always use official reporting channels.',
+    ),
+  ];
+
+  static const List<ReferenceItem> referenceItems = [
+    ReferenceItem(
+      id: 'r1',
+      term: 'Phishing',
+      category: 'Threat',
+      definition: 'Fraudulent emails, texts, or websites impersonating trusted entities to steal passwords, OTPs, or financial info.',
+      actionTip: 'Never click urgent links; verify independently on the official app or site.',
+    ),
+    ReferenceItem(
+      id: 'r2',
+      term: 'Two-Factor Authentication (2FA)',
+      category: 'Defense',
+      definition: 'An extra security step (authenticator app code, hardware key, or OTP) required alongside your password.',
+      actionTip: 'Enable 2FA first on email, banking, and primary social media accounts.',
+    ),
+    ReferenceItem(
+      id: 'r3',
+      term: 'UPI / Collect Request Scam',
+      category: 'Fraud',
+      definition: 'Tricking a user into entering their UPI PIN under the false claim that doing so will credit money into their account.',
+      actionTip: 'PINs are strictly for sending money, never for receiving it.',
+    ),
+    ReferenceItem(
+      id: 'r4',
+      term: 'Identity Theft',
+      category: 'Legal',
+      definition: 'Unauthorized use of another person’s name, ID documents, photos, or digital credentials to impersonate or defraud.',
+      actionTip: 'Save profile URLs and screenshots; report impersonation to the platform and police.',
+    ),
+    ReferenceItem(
+      id: 'r5',
+      term: 'Doxxing',
+      category: 'Harassment',
+      definition: 'Publishing someone’s private details (home address, phone number, ID) online without consent to intimidate or harm.',
+      actionTip: 'Capture unedited screenshots, report to the platform, and seek official help if threatened.',
+    ),
+    ReferenceItem(
+      id: 'r6',
+      term: 'Digital Evidence',
+      category: 'Legal',
+      definition: 'Electronic records such as original screenshots, emails, URLs, call logs, and bank UTR receipts supporting a complaint.',
+      actionTip: 'Keep files unedited with visible timestamps and store a backup copy.',
+    ),
+    ReferenceItem(
+      id: 'r7',
+      term: 'Remote-Access Scam',
+      category: 'Fraud',
+      definition: 'Persuading victims to install screen-sharing apps so attackers can steal OTPs and authorize bank transfers.',
+      actionTip: 'Never install screen-sharing software at the request of an unknown caller.',
+    ),
+    ReferenceItem(
+      id: 'r8',
+      term: 'Acknowledgement Number',
+      category: 'Reporting',
+      definition: 'The unique tracking number generated when you submit an official cybercrime complaint.',
+      actionTip: 'Write it down or screenshot it to track status and share with your bank if needed.',
+    ),
+  ];
+
+  static const List<ChecklistItem> emergencyChecklist = [
+    ChecklistItem(
+      id: 'c1',
+      title: 'Stop all contact & stop paying',
+      subtitle: 'Do not send more money, OTPs, or respond to threats.',
+    ),
+    ChecklistItem(
+      id: 'c2',
+      title: 'Freeze compromised cards or accounts',
+      subtitle: 'Use your official bank app or helpline immediately.',
+    ),
+    ChecklistItem(
+      id: 'c3',
+      title: 'Capture unedited screenshots & receipts',
+      subtitle: 'Save phone numbers, URLs, chat logs, UTR numbers, and timestamps.',
+    ),
+    ChecklistItem(
+      id: 'c4',
+      title: 'Report to official cybercrime portal / helpline',
+      subtitle: 'Call 1930 (India) or your local cybercrime reporting service right away.',
+    ),
+    ChecklistItem(
+      id: 'c5',
+      title: 'Change passwords & enable 2FA',
+      subtitle: 'Start with your primary email, then banking and social accounts.',
+    ),
+    ChecklistItem(
+      id: 'c6',
+      title: 'Save your complaint acknowledgement number',
+      subtitle: 'Keep it safely for bank follow-ups and official records.',
+    ),
+  ];
+
+  static const List<HelplineContact> helplines = [
+    HelplineContact(
+      title: 'National Cybercrime Helpline (India)',
+      value: '1930',
+      description: '24x7 toll-free helpline for reporting online financial fraud quickly.',
+      icon: Icons.phone_in_talk_rounded,
+    ),
+    HelplineContact(
+      title: 'National Cyber Crime Reporting Portal',
+      value: 'https://cybercrime.gov.in',
+      description: 'Official portal to file cybercrime complaints and track acknowledgement status.',
+      icon: Icons.language_rounded,
+    ),
+    HelplineContact(
+      title: 'Emergency Police Assistance',
+      value: '112',
+      description: 'Immediate emergency response number for urgent threats or personal safety.',
+      icon: Icons.local_police_rounded,
+    ),
+    HelplineContact(
+      title: 'Consumer / Bank Fraud Desk',
+      value: 'Card Back Number',
+      description: 'Always dial the official toll-free number printed on the back of your debit/credit card.',
+      icon: Icons.credit_card_rounded,
+    ),
+  ];
+}
