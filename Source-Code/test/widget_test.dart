@@ -21,6 +21,14 @@ void main() {
     expect(find.text('Featured Topics'), findsOneWidget);
     expect(find.text('Get Started'), findsOneWidget);
 
+    // Navigate to Dashboard
+    await tester.tap(find.text('Dashboard'));
+    await tester.pumpAndSettle();
+    expect(find.text('LEARNING PROGRESS'), findsOneWidget);
+    expect(find.text('Quiz Scores'), findsOneWidget);
+    expect(find.text('Recommended Topics'), findsOneWidget);
+    expect(find.text('Safety Awareness Tips'), findsOneWidget);
+
     // Navigate to Learn
     await tester.tap(find.text('Learn'));
     await tester.pumpAndSettle();

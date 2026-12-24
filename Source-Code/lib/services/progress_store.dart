@@ -1,12 +1,42 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+class QuizAttempt {
+  final int score;
+  final int total;
+  final String label;
+
+  const QuizAttempt({
+    required this.score,
+    required this.total,
+    required this.label,
+  });
+
+  int get percentage => total == 0 ? 0 : ((score / total) * 100).round();
+
+  String encode() => '$score|$total|$label';
+
+  static QuizAttempt? decode(String raw) {
+    final parts = raw.split('|');
+    if (parts.length < 3) return null;
+    final score = int.tryParse(parts[0]);
+    final total = int.tryParse(parts[1]);
+    if (score == null || total == null) return null;
+    return QuizAttempt(
+      score: score,
+      total: total,
+      label: parts.sublist(2).join('|'),
+    );
+  }
+}
+
 class ProgressStore extends ChangeNotifier {
   static const _completedTopicsKey = 'completed_topics';
   static const _bookmarkedTopicsKey = 'bookmarked_topics';
   static const _checkedStepsKey = 'checked_emergency_steps';
   static const _bestQuizScoreKey = 'best_quiz_score';
   static const _bestQuizTotalKey = 'best_quiz_total';
+  static const _quizHistoryKey = 'quiz_history';
   static const _darkModeKey = 'dark_mode_enabled';
 
   SharedPreferences? _prefs;
@@ -16,6 +46,7 @@ class ProgressStore extends ChangeNotifier {
   Set<String> _checkedSteps = {};
   int _bestQuizScore = 0;
   int _bestQuizTotal = 0;
+  List<QuizAttempt> _quizHistory = [];
   bool _isDarkMode = false;
 
   Set<String> get completedTopics => Set.unmodifiable(_completedTopics);
@@ -23,6 +54,8 @@ class ProgressStore extends ChangeNotifier {
   Set<String> get checkedSteps => Set.unmodifiable(_checkedSteps);
   int get bestQuizScore => _bestQuizScore;
   int get bestQuizTotal => _bestQuizTotal;
+  List<QuizAttempt> get quizHistory => List.unmodifiable(_quizHistory);
+  int get quizAttemptsCount => _quizHistory.length;
   bool get isDarkMode => _isDarkMode;
 
   Future<void> load() async {
@@ -32,6 +65,11 @@ class ProgressStore extends ChangeNotifier {
     _checkedSteps = (_prefs?.getStringList(_checkedStepsKey) ?? []).toSet();
     _bestQuizScore = _prefs?.getInt(_bestQuizScoreKey) ?? 0;
     _bestQuizTotal = _prefs?.getInt(_bestQuizTotalKey) ?? 0;
+    final rawHistory = _prefs?.getStringList(_quizHistoryKey) ?? [];
+    _quizHistory = rawHistory
+        .map(QuizAttempt.decode)
+        .whereType<QuizAttempt>()
+        .toList();
     _isDarkMode = _prefs?.getBool(_darkModeKey) ?? false;
     notifyListeners();
   }
@@ -76,16 +114,33 @@ class ProgressStore extends ChangeNotifier {
     await _prefs?.setStringList(_checkedStepsKey, []);
   }
 
-  Future<void> recordQuizScore(int score, int total) async {
-    final currentRatio = _bestQuizTotal == 0 ? 0.0 : _bestQuizScore / _bestQuizTotal;
-    final newRatio = total == 0 ? 0.0 : score / total;
-    if (newRatio >= currentRatio || _bestQuizTotal == 0) {
-      _bestQuizScore = score;
-      _bestQuizTotal = total;
-      notifyListeners();
-      await _prefs?.setInt(_bestQuizScoreKey, score);
-      await _prefs?.setInt(_bestQuizTotalKey, total);
+  Future<void> recordQuizScore(
+    int score,
+    int total, {
+    String label = 'All Topics',
+    bool updateBest = true,
+  }) async {
+    _quizHistory.insert(0, QuizAttempt(score: score, total: total, label: label));
+    if (_quizHistory.length > 5) {
+      _quizHistory = _quizHistory.take(5).toList();
     }
+
+    if (updateBest) {
+      final currentRatio = _bestQuizTotal == 0 ? 0.0 : _bestQuizScore / _bestQuizTotal;
+      final newRatio = total == 0 ? 0.0 : score / total;
+      if (newRatio >= currentRatio || _bestQuizTotal == 0) {
+        _bestQuizScore = score;
+        _bestQuizTotal = total;
+        await _prefs?.setInt(_bestQuizScoreKey, score);
+        await _prefs?.setInt(_bestQuizTotalKey, total);
+      }
+    }
+
+    notifyListeners();
+    await _prefs?.setStringList(
+      _quizHistoryKey,
+      _quizHistory.map((a) => a.encode()).toList(),
+    );
   }
 
   Future<void> toggleDarkMode() async {

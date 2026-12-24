@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/progress_store.dart';
 import '../screens/home_screen.dart';
+import '../screens/dashboard_screen.dart';
 import '../screens/topics_screen.dart';
 import '../screens/cyber_threats_screen.dart';
 import '../screens/safety_tips_screen.dart';
@@ -43,6 +44,11 @@ class _ResponsiveShellState extends State<ResponsiveShell> {
       selectedIcon: Icons.home_rounded,
     ),
     _NavDestination(
+      label: 'Dashboard',
+      icon: Icons.dashboard_outlined,
+      selectedIcon: Icons.dashboard_rounded,
+    ),
+    _NavDestination(
       label: 'Learn',
       icon: Icons.menu_book_outlined,
       selectedIcon: Icons.menu_book_rounded,
@@ -75,7 +81,7 @@ class _ResponsiveShellState extends State<ResponsiveShell> {
   ];
 
   // Quick-access mobile bottom bar mapped to main section indices
-  static const List<int> _bottomBarIndices = [0, 1, 4, 5];
+  static const List<int> _bottomBarIndices = [0, 1, 2, 5];
 
   void _navigateToTab(int index, {String? quizTopicId}) {
     setState(() {
@@ -99,14 +105,20 @@ class _ResponsiveShellState extends State<ResponsiveShell> {
         onNavigateTab: (index) => _navigateToTab(index),
         onOpenMenu: menuCallback,
       ),
+      DashboardScreen(
+        store: widget.store,
+        onOpenMenu: menuCallback,
+        onNavigateTab: (index) => _navigateToTab(index),
+        onStartTopicQuiz: (topicId) => _navigateToTab(5, quizTopicId: topicId),
+      ),
       TopicsScreen(
         store: widget.store,
-        onStartTopicQuiz: (topicId) => _navigateToTab(4, quizTopicId: topicId),
+        onStartTopicQuiz: (topicId) => _navigateToTab(5, quizTopicId: topicId),
         onOpenMenu: menuCallback,
       ),
       CyberThreatsScreen(
         onOpenMenu: menuCallback,
-        onExploreLearn: () => _navigateToTab(1),
+        onExploreLearn: () => _navigateToTab(2),
       ),
       SafetyTipsScreen(onOpenMenu: menuCallback),
       QuizScreen(

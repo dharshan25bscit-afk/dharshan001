@@ -165,7 +165,7 @@ class HomeScreen extends StatelessWidget {
                             runSpacing: 10,
                             children: [
                               ElevatedButton.icon(
-                                onPressed: () => onNavigateTab(1),
+                                onPressed: () => onNavigateTab(2),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.white,
                                   foregroundColor: AppColors.primaryBlue,
@@ -178,7 +178,7 @@ class HomeScreen extends StatelessWidget {
                                 ),
                               ),
                               OutlinedButton.icon(
-                                onPressed: () => onNavigateTab(5),
+                                onPressed: () => onNavigateTab(6),
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: Colors.white,
                                   side: BorderSide(color: Colors.white.withValues(alpha: 0.7)),
@@ -271,21 +271,21 @@ class HomeScreen extends StatelessWidget {
                         title: 'Topic Guides',
                         subtitle: '$totalTopics clear lessons with real-world examples',
                         badge: 'READ',
-                        onTap: () => onNavigateTab(1),
+                        onTap: () => onNavigateTab(2),
                       ),
                       _LearningOptionCard(
                         icon: Icons.quiz_rounded,
                         title: 'Knowledge Quiz',
                         subtitle: '${ShieldaData.quizQuestions.length} scenario questions with instant tips',
                         badge: 'TEST',
-                        onTap: () => onNavigateTab(4),
+                        onTap: () => onNavigateTab(5),
                       ),
                       _LearningOptionCard(
                         icon: Icons.checklist_rounded,
                         title: 'Resources',
                         subtitle: 'Action checklist, glossary & helplines',
                         badge: 'GUIDE',
-                        onTap: () => onNavigateTab(5),
+                        onTap: () => onNavigateTab(6),
                       ),
                     ];
 
@@ -323,7 +323,7 @@ class HomeScreen extends StatelessWidget {
                       icon: Icons.school_rounded,
                       label: 'Your Progress',
                       value: '$completedCount / $totalTopics topics',
-                      subtitle: '${(progress * 100).round()}% completed',
+                      subtitle: 'Tap to open Dashboard',
                       progress: progress,
                       onTap: () => onNavigateTab(1),
                     );
@@ -336,7 +336,7 @@ class HomeScreen extends StatelessWidget {
                       subtitle: store.bestQuizTotal == 0
                           ? 'Tap to test key concepts'
                           : '${((store.bestQuizScore / store.bestQuizTotal) * 100).round()}% accuracy',
-                      onTap: () => onNavigateTab(4),
+                      onTap: () => onNavigateTab(5),
                     );
 
                     if (isCompact) {
@@ -364,7 +364,7 @@ class HomeScreen extends StatelessWidget {
                 SectionHeader(
                   title: 'Featured Topics',
                   actionLabel: 'View all',
-                  onAction: () => onNavigateTab(1),
+                  onAction: () => onNavigateTab(2),
                 ),
                 const SizedBox(height: 10),
                 ...ShieldaData.topics.take(3).map(
@@ -383,7 +383,7 @@ class HomeScreen extends StatelessWidget {
                                   store: store,
                                   onTestTopic: () {
                                     Navigator.of(context).pop();
-                                    onNavigateTab(4);
+                                    onNavigateTab(5);
                                   },
                                 ),
                               ),

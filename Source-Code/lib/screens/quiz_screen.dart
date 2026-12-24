@@ -70,9 +70,20 @@ class _QuizScreenState extends State<QuizScreen> {
 
   Future<void> _nextQuestion(List<QuizQuestion> questions) async {
     if (_currentIndex + 1 >= questions.length) {
-      if (_selectedTopicId == 'all') {
-        await widget.store.recordQuizScore(_score, questions.length);
-      }
+      final topicLabel = _selectedTopicId == 'all'
+          ? 'All Topics'
+          : ShieldaData.topics
+              .firstWhere(
+                (t) => t.id == _selectedTopicId,
+                orElse: () => ShieldaData.topics.first,
+              )
+              .category;
+      await widget.store.recordQuizScore(
+        _score,
+        questions.length,
+        label: topicLabel,
+        updateBest: _selectedTopicId == 'all',
+      );
       setState(() => _finished = true);
     } else {
       setState(() {
