@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/shielda_data.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common_widgets.dart';
 
@@ -14,10 +15,29 @@ class _TipCategory {
   });
 }
 
-class SafetyTipsScreen extends StatelessWidget {
+class SafetyTipsScreen extends StatefulWidget {
   final VoidCallback? onOpenMenu;
 
   const SafetyTipsScreen({super.key, this.onOpenMenu});
+
+  @override
+  State<SafetyTipsScreen> createState() => _SafetyTipsScreenState();
+}
+
+class _SafetyTipsScreenState extends State<SafetyTipsScreen> {
+  late int _tipIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _tipIndex = DateTime.now().day % ShieldaData.dailyTips.length;
+  }
+
+  void _nextTip() {
+    setState(() {
+      _tipIndex = (_tipIndex + 1) % ShieldaData.dailyTips.length;
+    });
+  }
 
   static const List<_TipCategory> _categories = [
     _TipCategory(
@@ -69,13 +89,16 @@ class SafetyTipsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tips = ShieldaData.dailyTips;
+    final currentTip = tips[_tipIndex % tips.length];
+
     return Scaffold(
       appBar: AppBar(
-        leading: onOpenMenu != null
+        leading: widget.onOpenMenu != null
             ? IconButton(
                 tooltip: 'Open navigation menu',
                 icon: const Icon(Icons.menu_rounded),
-                onPressed: onOpenMenu,
+                onPressed: widget.onOpenMenu,
               )
             : null,
         title: const Text('Safety Tips'),
@@ -87,6 +110,72 @@ class SafetyTipsScreen extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
               children: [
+                // Highlighted Daily Cyber Safety Tip card
+                Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [AppColors.primaryBlue, AppColors.secondaryBlue],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(Icons.wb_sunny_rounded, color: Colors.white, size: 18),
+                          const SizedBox(width: 8),
+                          const Text(
+                            'DAILY CYBER SAFETY TIP',
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.7,
+                            ),
+                          ),
+                          const Spacer(),
+                          Text(
+                            '${_tipIndex + 1} / ${tips.length}',
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        currentTip,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15.5,
+                          height: 1.45,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: ElevatedButton.icon(
+                          onPressed: _nextTip,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            foregroundColor: AppColors.primaryBlue,
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          ),
+                          icon: const Icon(Icons.refresh_rounded, size: 17),
+                          label: const Text('Next Tip'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
                 const InfoCallout(
                   icon: Icons.tips_and_updates_rounded,
                   title: 'Small Daily Habits Prevent Big Losses',
