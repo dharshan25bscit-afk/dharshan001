@@ -124,27 +124,28 @@ class ShieldaData {
       shortSummary: 'Protect your name, photos, and ID documents from misuse online.',
       explanation:
           'Identity theft occurs when someone uses your personal information — such as government ID numbers, photos, phone number, or social media profile — to impersonate you, open fake accounts, borrow money, or deceive your contacts.',
-      readTime: '3 min read',
+      readTime: '4 min read',
       icon: Icons.badge_rounded,
       keyPoints: [
-        'Avoid posting photos of ID cards, boarding passes, or financial documents online.',
-        'Watermark ID copies with the purpose and date when submitting them legally.',
-        'Enable privacy controls on social media so strangers cannot easily harvest photos.',
-        'Periodically review your credit report and linked email/phone accounts.',
+        'Identity Theft Explained: Happens when someone steals or misuses your name, photos, phone number, bank details, or government ID to pretend to be you.',
+        'Personal Information Protection: Avoid posting ID cards or boarding passes online, watermark ID copies with purpose and date, and lock down social media privacy settings.',
+        'Warning Signs: Unknown OTPs or password resets, unfamiliar loan/credit inquiries, bills for services you never used, or friends receiving money requests from a lookalike account.',
+        'Regular Monitoring: Periodically review your bank statements, linked email/phone numbers, and credit report for unexpected activity.',
       ],
       lawfulNextSteps: [
-        'Document the fake profile URL, username, screenshots, and any messages sent in your name.',
-        'Warn close friends and family through your verified account not to send money.',
-        'Use the platform’s official impersonation reporting form with proof of identity if requested.',
-        'File a cybercrime complaint if financial fraud, defamation, or ID misuse occurs.',
+        'Document Evidence: Save screenshots of the fake profile URL, username, messages, suspicious alerts, and any transaction receipts.',
+        'Notify Contacts & Bank: Warn friends/family not to send money, and contact your bank or card issuer if financial info may be exposed.',
+        'Report to the Platform: Use the social media platform’s official impersonation reporting form to get the fake account removed.',
+        'File a Formal Complaint: Report identity misuse, fake loans, or fraud on the official national cybercrime portal (cybercrime.gov.in / helpline 1930 in India) or local police station.',
+        'Secure Your Accounts: Change passwords, turn on 2FA, and keep your complaint acknowledgement number for follow-ups.',
       ],
       avoidList: [
         'Do not confront or threaten the impersonator publicly — it can escalate or erase evidence.',
         'Do not upload unredacted government IDs to untrusted websites or unknown WhatsApp numbers.',
-        'Do not ignore alerts about unknown loan inquiries or password resets.',
+        'Do not ignore alerts about unknown loan inquiries, SIM swaps, or password resets.',
       ],
       legalNote:
-          'Dishonestly using another person’s electronic identity, password, or unique identification feature is generally prohibited under cyber law. Official URLs and timestamps are vital evidence.',
+          'Dishonestly using another person’s electronic identity, password, or unique identification feature is generally prohibited under cyber law. Official URLs, IDs, and timestamps are vital evidence.',
       examples: [
         TopicExample(
           title: 'Cloned Social Media Account',
@@ -152,6 +153,13 @@ class ShieldaData {
               'A stranger copies your name and profile photo and messages your contacts asking for emergency cash.',
           warningSigns: 'Slightly altered username, few posts, urgent money request from a "new account".',
           lawfulStep: 'Save screenshots and the profile URL, ask friends to report the account, and submit an official impersonation report.',
+        ),
+        TopicExample(
+          title: 'Unauthorized Loan or Credit Alert',
+          scenario:
+              'You receive an SMS or email about a loan application or credit card inquiry that you never submitted.',
+          warningSigns: 'Unfamiliar bank/lender name, OTPs you did not request, sudden credit score notification.',
+          lawfulStep: 'Contact the lender directly to dispute the inquiry, check your credit report, save all alerts, and file a cybercrime complaint.',
         ),
       ],
     ),
