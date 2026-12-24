@@ -29,6 +29,7 @@ class _QuizScreenState extends State<QuizScreen> {
   int? _selectedOption;
   int _score = 0;
   bool _finished = false;
+  final Map<String, int> _answers = {};
 
   @override
   void didUpdateWidget(covariant QuizScreen oldWidget) {
@@ -56,12 +57,14 @@ class _QuizScreenState extends State<QuizScreen> {
     _selectedOption = null;
     _score = 0;
     _finished = false;
+    _answers.clear();
   }
 
   void _selectAnswer(int index, QuizQuestion question) {
     if (_selectedOption != null) return;
     setState(() {
       _selectedOption = index;
+      _answers[question.id] = index;
       if (index == question.correctIndex) {
         _score += 1;
       }
@@ -158,7 +161,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
                 const SizedBox(height: 16),
 
-                if (_finished)
+                if (_finished) ...[
                   _ResultCard(
                     score: _score,
                     total: questions.length,
@@ -171,7 +174,82 @@ class _QuizScreenState extends State<QuizScreen> {
                         _resetQuizState();
                       });
                     },
-                  )
+                  ),
+                  const SizedBox(height: 18),
+                  const Text(
+                    'Assessment Review & Explanations',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 10),
+                  ...List.generate(questions.length, (i) {
+                    final q = questions[i];
+                    final chosen = _answers[q.id];
+                    final isRight = chosen == q.correctIndex;
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(
+                                    isRight ? Icons.check_circle_rounded : Icons.cancel_rounded,
+                                    color: isRight ? AppColors.successGreen : AppColors.dangerRed,
+                                    size: 20,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      'Q${i + 1}. ${q.question}',
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 13.5,
+                                        height: 1.35,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              if (!isRight && chosen != null)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 4),
+                                  child: Text(
+                                    'Your answer: ${q.options[chosen]}',
+                                    style: const TextStyle(
+                                      fontSize: 12.5,
+                                      color: AppColors.dangerRed,
+                                    ),
+                                  ),
+                                ),
+                              Text(
+                                'Correct answer: ${q.options[q.correctIndex]}',
+                                style: const TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.successGreen,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                q.explanation,
+                                style: const TextStyle(
+                                  fontSize: 12.5,
+                                  height: 1.4,
+                                  color: AppColors.slateText,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
+                ]
                 else ...[
                   // Progress Row
                   Row(
