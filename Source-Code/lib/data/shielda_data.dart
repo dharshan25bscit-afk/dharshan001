@@ -18,24 +18,26 @@ class ShieldaData {
       shortSummary: 'Spot deceptive SMS, emails, and links trying to steal your credentials.',
       explanation:
           'Phishing is when scammers pretend to be trusted organizations — such as a bank, delivery service, utility provider, or government office — to trick you into clicking a harmful link or revealing passwords, OTPs, or card details. They often use urgency, fear, or tempting rewards to rush your decision.',
-      readTime: '3 min read',
+      readTime: '4 min read',
       icon: Icons.phishing_rounded,
       keyPoints: [
-        'Check the sender address or phone number closely for subtle misspellings.',
-        'Urgent threats like "account blocked in 2 hours" are classic pressure tactics.',
-        'Hover over or inspect links before tapping — avoid shortened or unfamiliar domains.',
-        'Legitimate institutions do not ask for passwords or OTPs via SMS or chat.',
+        'Simple Definition: Phishing is a deceptive message, email, or call that pretends to be a trusted source to steal passwords, OTPs, or money.',
+        'Check the sender address or phone number closely for subtle misspellings or personal mobile numbers.',
+        'Urgent threats like "account blocked in 2 hours" are classic pressure tactics meant to stop you from thinking carefully.',
+        'Inspect links before tapping — avoid shortened URLs (bit.ly, etc.) or unfamiliar lookalike domains.',
+        'Legitimate banks, couriers, and government offices do not ask for passwords, PINs, or OTPs via SMS or chat.',
       ],
       lawfulNextSteps: [
-        'Do not click the link, reply, or share any personal details.',
-        'Capture screenshots showing the sender number/email, full message, and URL.',
-        'Verify the claim independently by calling the official customer care number.',
-        'Report phishing messages to your email provider, telecom carrier, or national cybercrime portal.',
+        'Pause — do not click the link, reply, or share any personal or banking details.',
+        'Capture full screenshots showing the sender number/email, message text, date, and URL.',
+        'Verify the claim independently by opening the official app or calling the official customer care number.',
+        'Report phishing messages to your email provider, telecom carrier, or the national cybercrime portal.',
+        'If you already entered a password or card detail, change your password, turn on 2FA, and contact your bank immediately.',
       ],
       avoidList: [
         'Do not open unexpected attachments (.apk, .zip, or unknown PDFs).',
         'Do not forward scam messages to friends or family groups.',
-        'Do not pay any "verification" or "unlocking" fee.',
+        'Do not pay any "verification", "redelivery", or "unlocking" fee.',
       ],
       legalNote:
           'Impersonation to cheat or steal data via electronic messages is a punishable cyber offence in most jurisdictions. Preserving unmodified screenshots helps law enforcement trace the sender.',
@@ -43,16 +45,30 @@ class ShieldaData {
         TopicExample(
           title: 'Urgent Bank KYC Text',
           scenario:
-              'You receive an SMS saying your bank account will be frozen tonight unless you update KYC through a short web link.',
+              '"Dear Customer, your bank account will be blocked tonight. Update KYC now at http://kyc-update-alert.example to avoid suspension."',
           warningSigns: 'Generic greeting, personal mobile number sender, non-bank web address, tight deadline.',
           lawfulStep: 'Ignore the link, log in only via your official bank app, and report the sender as spam/phishing.',
         ),
         TopicExample(
           title: 'Fake Parcel Delivery Fee',
           scenario:
-              'A message claims a courier could not deliver your package and requests a small redelivery fee via card entry.',
+              '"Your package could not be delivered due to an incomplete address. Pay a small redelivery fee here within 12 hours."',
           warningSigns: 'No matching order, unfamiliar tracking link, request for card CVV and OTP.',
           lawfulStep: 'Check your actual shopping app directly; if you entered card details, block the card immediately and notify your bank.',
+        ),
+        TopicExample(
+          title: 'Fake Prize or Lottery Message',
+          scenario:
+              '"Congratulations! You won a cash prize. Share your bank details and pay a small processing fee to claim it today."',
+          warningSigns: 'Too-good-to-be-true reward, spelling mistakes, request for upfront fee or personal ID.',
+          lawfulStep: 'Do not respond or send money. Take a screenshot if needed, block the sender, and report as spam.',
+        ),
+        TopicExample(
+          title: 'Suspicious Job Offer Email',
+          scenario:
+              '"Work from home and earn high daily pay! Download the attached .apk app and send a registration deposit to start."',
+          warningSigns: 'Free email domain claiming to be a big company, unverified .apk file, upfront deposit request.',
+          lawfulStep: 'Verify the company on its official website, never install unknown .apk files, and report fraudulent recruiters.',
         ),
       ],
     ),
