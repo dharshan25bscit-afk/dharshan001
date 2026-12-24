@@ -15,7 +15,11 @@ void main() {
 
     // Home screen displays app branding and hero action
     expect(find.text('SHIELDA'), findsWidgets);
-    expect(find.text('Start Learning'), findsOneWidget);
+    expect(find.text('WELCOME TO SHIELDA'), findsOneWidget);
+    expect(find.text('Why Cyber Safety Matters'), findsOneWidget);
+    expect(find.text('Learning Options'), findsOneWidget);
+    expect(find.text('Featured Topics'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
 
     // Navigate to Topics tab
     await tester.tap(find.text('Topics'));
