@@ -132,133 +132,291 @@ class _TopicsScreenState extends State<TopicsScreen> {
                             ),
                           ),
                         )
-                      : ListView.separated(
+                      : ListView(
                           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                          itemCount: filtered.length,
-                          separatorBuilder: (_, __) => const SizedBox(height: 12),
-                          itemBuilder: (context, index) {
-                            final topic = filtered[index];
-                            final completed = widget.store.isTopicCompleted(topic.id);
-                            final bookmarked = widget.store.isTopicBookmarked(topic.id);
+                          children: [
+                            if (_query.trim().isEmpty && _selectedFilter == 'All') ...[
+                              const _CyberSafetyOverviewSection(),
+                              const SizedBox(height: 16),
+                              const Text(
+                                'Topic Guides',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                            ],
+                            ...filtered.map((topic) {
+                              final completed = widget.store.isTopicCompleted(topic.id);
+                              final bookmarked = widget.store.isTopicBookmarked(topic.id);
 
-                            return Card(
-                              child: InkWell(
-                                borderRadius: BorderRadius.circular(16),
-                                onTap: () {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute(
-                                      builder: (_) => TopicDetailScreen(
-                                        topic: topic,
-                                        store: widget.store,
-                                        onTestTopic: () {
-                                          Navigator.of(context).pop();
-                                          widget.onStartTopicQuiz(topic.id);
-                                        },
-                                      ),
-                                    ),
-                                  );
-                                },
-                                child: Padding(
-                                  padding: const EdgeInsets.all(16),
-                                  child: Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Container(
-                                        width: 48,
-                                        height: 48,
-                                        decoration: BoxDecoration(
-                                          color: completed
-                                              ? AppColors.successBg
-                                              : AppColors.skyTint,
-                                          borderRadius: BorderRadius.circular(14),
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: Card(
+                                  child: InkWell(
+                                    borderRadius: BorderRadius.circular(16),
+                                    onTap: () {
+                                      Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                          builder: (_) => TopicDetailScreen(
+                                            topic: topic,
+                                            store: widget.store,
+                                            onTestTopic: () {
+                                              Navigator.of(context).pop();
+                                              widget.onStartTopicQuiz(topic.id);
+                                            },
+                                          ),
                                         ),
-                                        child: Icon(
-                                          completed ? Icons.check_circle_rounded : topic.icon,
-                                          color: completed
-                                              ? AppColors.successGreen
-                                              : AppColors.primaryBlue,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 14),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
+                                      );
+                                    },
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(16),
+                                      child: Row(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Container(
+                                            width: 48,
+                                            height: 48,
+                                            decoration: BoxDecoration(
+                                              color: completed
+                                                  ? AppColors.successBg
+                                                  : AppColors.skyTint,
+                                              borderRadius: BorderRadius.circular(14),
+                                            ),
+                                            child: Icon(
+                                              completed ? Icons.check_circle_rounded : topic.icon,
+                                              color: completed
+                                                  ? AppColors.successGreen
+                                                  : AppColors.primaryBlue,
+                                            ),
+                                          ),
+                                          const SizedBox(width: 14),
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Container(
-                                                  padding: const EdgeInsets.symmetric(
-                                                    horizontal: 8,
-                                                    vertical: 3,
-                                                  ),
-                                                  decoration: BoxDecoration(
-                                                    color: AppColors.skyTint,
-                                                    borderRadius: BorderRadius.circular(10),
-                                                  ),
-                                                  child: Text(
-                                                    topic.category,
-                                                    style: const TextStyle(
-                                                      color: AppColors.primaryBlue,
-                                                      fontSize: 11,
-                                                      fontWeight: FontWeight.w700,
+                                                Row(
+                                                  children: [
+                                                    Container(
+                                                      padding: const EdgeInsets.symmetric(
+                                                        horizontal: 8,
+                                                        vertical: 3,
+                                                      ),
+                                                      decoration: BoxDecoration(
+                                                        color: AppColors.skyTint,
+                                                        borderRadius: BorderRadius.circular(10),
+                                                      ),
+                                                      child: Text(
+                                                        topic.category,
+                                                        style: const TextStyle(
+                                                          color: AppColors.primaryBlue,
+                                                          fontSize: 11,
+                                                          fontWeight: FontWeight.w700,
+                                                        ),
+                                                      ),
                                                     ),
+                                                    const SizedBox(width: 8),
+                                                    Text(
+                                                      topic.readTime,
+                                                      style: const TextStyle(
+                                                        fontSize: 11.5,
+                                                        color: AppColors.mutedText,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                                const SizedBox(height: 6),
+                                                Text(
+                                                  topic.title,
+                                                  style: const TextStyle(
+                                                    fontSize: 16,
+                                                    fontWeight: FontWeight.w700,
                                                   ),
                                                 ),
-                                                const SizedBox(width: 8),
+                                                const SizedBox(height: 4),
                                                 Text(
-                                                  topic.readTime,
+                                                  topic.shortSummary,
                                                   style: const TextStyle(
-                                                    fontSize: 11.5,
-                                                    color: AppColors.mutedText,
+                                                    fontSize: 13,
+                                                    height: 1.4,
+                                                    color: AppColors.slateText,
                                                   ),
                                                 ),
                                               ],
                                             ),
-                                            const SizedBox(height: 6),
-                                            Text(
-                                              topic.title,
-                                              style: const TextStyle(
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w700,
-                                              ),
+                                          ),
+                                          IconButton(
+                                            tooltip: bookmarked ? 'Remove bookmark' : 'Save topic',
+                                            onPressed: () =>
+                                                widget.store.toggleTopicBookmark(topic.id),
+                                            icon: Icon(
+                                              bookmarked
+                                                  ? Icons.bookmark_rounded
+                                                  : Icons.bookmark_border_rounded,
+                                              color: bookmarked
+                                                  ? AppColors.primaryBlue
+                                                  : AppColors.mutedText,
                                             ),
-                                            const SizedBox(height: 4),
-                                            Text(
-                                              topic.shortSummary,
-                                              style: const TextStyle(
-                                                fontSize: 13,
-                                                height: 1.4,
-                                                color: AppColors.slateText,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
-                                      IconButton(
-                                        tooltip: bookmarked ? 'Remove bookmark' : 'Save topic',
-                                        onPressed: () =>
-                                            widget.store.toggleTopicBookmark(topic.id),
-                                        icon: Icon(
-                                          bookmarked
-                                              ? Icons.bookmark_rounded
-                                              : Icons.bookmark_border_rounded,
-                                          color: bookmarked
-                                              ? AppColors.primaryBlue
-                                              : AppColors.mutedText,
-                                        ),
-                                      ),
-                                    ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                            );
-                          },
+                              );
+                            }),
+                          ],
                         ),
                 ),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _CyberSafetyOverviewSection extends StatelessWidget {
+  const _CyberSafetyOverviewSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bodyColor = isDark ? Colors.white.withValues(alpha: 0.85) : AppColors.slateText;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: AppColors.skyTint,
+                    borderRadius: BorderRadius.circular(11),
+                  ),
+                  child: const Icon(
+                    Icons.school_rounded,
+                    color: AppColors.primaryBlue,
+                    size: 21,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Cyber Safety Basics',
+                        style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800),
+                      ),
+                      Text(
+                        'Essential guide for safe & lawful online habits',
+                        style: TextStyle(fontSize: 12, color: AppColors.mutedText),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            _OverviewBlock(
+              icon: Icons.info_outline_rounded,
+              title: 'What is Cyber Safety?',
+              body:
+                  'Cyber safety is the practice of protecting your personal information, accounts, '
+                  'devices, and digital well-being while using the internet, mobile apps, and online payments.',
+              bodyColor: bodyColor,
+            ),
+            const SizedBox(height: 10),
+            _OverviewBlock(
+              icon: Icons.priority_high_rounded,
+              title: 'Why It Matters',
+              body:
+                  'Strong awareness reduces the risk of financial loss, identity theft, account takeover, '
+                  'and emotional stress—and helps you respond calmly and lawfully if an incident occurs.',
+              bodyColor: bodyColor,
+            ),
+            const SizedBox(height: 10),
+            _OverviewBlock(
+              icon: Icons.warning_amber_rounded,
+              title: 'Common Online Risks',
+              body:
+                  'Phishing links and fake KYC texts, UPI/QR payment scams, cloned social accounts, '
+                  'malware downloads (.apk), cyberbullying, and social engineering calls.',
+              bodyColor: bodyColor,
+            ),
+            const SizedBox(height: 10),
+            _OverviewBlock(
+              icon: Icons.verified_user_rounded,
+              title: 'Ways to Stay Safe Online',
+              body:
+                  'Use unique strong passwords with 2FA, never share OTPs or PINs, verify urgent requests '
+                  'through official channels, keep apps updated, and preserve screenshots if scammed.',
+              bodyColor: bodyColor,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _OverviewBlock extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String body;
+  final Color bodyColor;
+
+  const _OverviewBlock({
+    required this.icon,
+    required this.title,
+    required this.body,
+    required this.bodyColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.skyTint.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.borderBlue),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 19, color: AppColors.primaryBlue),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.deepNavy,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  body,
+                  style: TextStyle(fontSize: 12.8, height: 1.4, color: bodyColor),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
