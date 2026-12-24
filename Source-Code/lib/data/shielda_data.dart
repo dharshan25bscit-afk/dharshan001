@@ -277,6 +277,58 @@ class ShieldaData {
       ],
     ),
     CyberTopic(
+      id: 'online_scams',
+      title: 'Online Scams & Fake Websites',
+      category: 'Scams',
+      shortSummary: 'Spot fake shopping sites, fraudulent messages, and suspicious payment requests.',
+      explanation:
+          'Online scammers use fake websites, deceptive messages, and urgent payment requests to steal money or card details. Learning a few simple warning signs helps you pause, verify, and protect yourself before paying or clicking.',
+      readTime: '4 min read',
+      icon: Icons.report_gmailerrorred_rounded,
+      keyPoints: [
+        'Common Online Scams: Fake part-time jobs, guaranteed-return investments, lottery prizes, and romance/emergency cash scams.',
+        'Fake Websites: Lookalike web addresses with extra letters, hyphens, or misspelled brand names (e.g., "amz0n-deals.example") offering huge unrealistic discounts.',
+        'Fraudulent Messages: SMS, WhatsApp, or email alerts pretending to be a bank, courier, or utility company demanding urgent action.',
+        'Suspicious Payment Requests: Unexpected UPI collect requests, QR codes sent to "receive money", or demands for advance "processing" or "unlocking" fees.',
+      ],
+      lawfulNextSteps: [
+        'Stop immediately — do not click links, enter card details, or approve unexpected payment requests.',
+        'Take clear screenshots of the website URL, sender number, chat messages, and any transaction reference (UTR).',
+        'If you already paid or shared card/UPI details, call your bank and the national cybercrime helpline (1930 in India) right away.',
+        'File a formal report on the official cybercrime portal and report the fake website or account to the platform.',
+      ],
+      avoidList: [
+        'Do not trust deals that look too good to be true or require urgent payment.',
+        'Do not enter your UPI PIN or approve a collect request to receive money.',
+        'Do not pay extra fees to "release" a prize, parcel, or job refund.',
+      ],
+      legalNote:
+          'Creating fake websites or sending fraudulent payment requests to cheat users is a punishable offence. Keep original URLs, screenshots, and payment receipts for reporting.',
+      examples: [
+        TopicExample(
+          title: 'Fake Shopping Website',
+          scenario:
+              'An ad promotes a brand-new phone at 80% off on a lookalike website that only accepts direct bank transfer or UPI.',
+          warningSigns: 'Misspelled domain name, no verified contact address, unrealistic price, no secure payment options.',
+          lawfulStep: 'Close the site without paying. Shop only on official verified apps or websites and check reviews independently.',
+        ),
+        TopicExample(
+          title: 'Fraudulent Electricity Bill Message',
+          scenario:
+              'An SMS warns: "Your power will be cut tonight due to unpaid bill. Call this personal number immediately."',
+          warningSigns: 'Personal mobile number instead of official helpline, sudden disconnection threat, request to install a remote app.',
+          lawfulStep: 'Ignore the number and verify your bill status directly on your official electricity provider app or website.',
+        ),
+        TopicExample(
+          title: 'Suspicious Payment / QR Request',
+          scenario:
+              'An online buyer sends you a QR code claiming "scan and enter your PIN so I can transfer the payment to you."',
+          warningSigns: 'Entering a UPI PIN or accepting a collect request always sends money OUT of your account.',
+          lawfulStep: 'Decline the request immediately, block the scammer after taking screenshots, and report the profile.',
+        ),
+      ],
+    ),
+    CyberTopic(
       id: 'evidence_preservation',
       title: 'Digital Evidence & Reporting',
       category: 'Legal Basics',
