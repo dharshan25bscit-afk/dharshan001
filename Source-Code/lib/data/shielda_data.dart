@@ -429,6 +429,50 @@ class ShieldaData {
       ],
     ),
     CyberTopic(
+      id: 'data_protection_browsing',
+      title: 'Data Protection & Safe Browsing',
+      category: 'Privacy',
+      shortSummary: 'Protect personal data, manage privacy settings, website permissions, and browse safely.',
+      explanation:
+          'Every website and app you visit can collect information about your device, location, or browsing habits. Understanding personal data protection, privacy settings, website permissions, and safe browsing keeps you in control of your digital footprint.',
+      readTime: '4 min read',
+      icon: Icons.public_rounded,
+      keyPoints: [
+        'Personal Data Protection: Share only the minimum personal information required (data minimization). Avoid entering ID numbers, addresses, or card details on unverified forms.',
+        'Privacy Settings: Regularly review app, browser, and account privacy controls—disable ad personalization, restrict profile visibility, and turn off unused cloud syncing.',
+        'Website Permissions: Only allow camera, microphone, location, notifications, or storage access when a site genuinely needs it. Revoke old permissions in browser settings.',
+        'Safe Internet Browsing: Look for HTTPS (padlock icon) before entering sensitive info, avoid public Wi-Fi for banking, keep your browser updated, and download only from trusted official sites.',
+      ],
+      lawfulNextSteps: [
+        'Audit your browser and phone app permissions and turn off unnecessary camera, mic, or location access.',
+        'Clear cookies/saved passwords on shared devices and sign out of all accounts after finishing.',
+        'If a website misuses or leaks your personal data, save screenshots, request deletion through its official privacy contact, and report serious misuse to consumer/cybercrime authorities.',
+      ],
+      avoidList: [
+        'Do not tap "Allow" on random website notification or permission pop-ups.',
+        'Do not enter banking or login details on sites without HTTPS or with misspelled URLs.',
+        'Do not use open, unsecured public Wi-Fi for online payments or sensitive logins.',
+      ],
+      legalNote:
+          'Personal data should only be collected and used with valid notice and consent under data-protection principles. Keep copies of privacy policies and emails when raising a formal data complaint.',
+      examples: [
+        TopicExample(
+          title: 'Spammy Website Notification Pop-Up',
+          scenario:
+              'A free article site immediately pops up "Click Allow to verify you are human" requesting browser notification permission.',
+          warningSigns: 'Urgent fake verification prompt asking to allow notifications or downloads.',
+          lawfulStep: 'Click Block/Deny and leave the site. If you clicked Allow by mistake, remove the site under Browser Settings → Notifications.',
+        ),
+        TopicExample(
+          title: 'Shopping on Public Wi-Fi',
+          scenario:
+              'Entering your debit card details on a shopping site while connected to an open café Wi-Fi network without checking for HTTPS.',
+          warningSigns: 'Unencrypted public network, missing padlock/HTTPS warning, shared router.',
+          lawfulStep: 'Switch to your private mobile data network for payments and always verify you are on the official HTTPS site.',
+        ),
+      ],
+    ),
+    CyberTopic(
       id: 'evidence_preservation',
       title: 'Digital Evidence & Reporting',
       category: 'Legal Basics',
