@@ -212,6 +212,81 @@ class CyberThreatsScreen extends StatelessWidget {
                     ),
                   );
                 }),
+                const SizedBox(height: 14),
+                const SectionHeader(title: 'Real-World Scenarios'),
+                const SizedBox(height: 8),
+                ..._scenarios.map(
+                  (scenario) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Card(
+                      clipBehavior: Clip.antiAlias,
+                      child: ExpansionTile(
+                        leading: Container(
+                          width: 38,
+                          height: 38,
+                          decoration: BoxDecoration(
+                            color: AppColors.skyTint,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Icon(
+                            Icons.cases_outlined,
+                            color: AppColors.primaryBlue,
+                            size: 20,
+                          ),
+                        ),
+                        title: Text(
+                          scenario.title,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14.5,
+                          ),
+                        ),
+                        subtitle: Text(
+                          scenario.situation,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 12.5, height: 1.35),
+                        ),
+                        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                        children: [
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: AppColors.warningBg,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              'Risk to notice: ${scenario.risk}',
+                              style: const TextStyle(
+                                fontSize: 12.5,
+                                color: AppColors.deepNavy,
+                                height: 1.35,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: AppColors.successBg,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              'Safe & lawful response: ${scenario.safeResponse}',
+                              style: const TextStyle(
+                                fontSize: 12.5,
+                                color: AppColors.deepNavy,
+                                height: 1.35,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 6),
                 Align(
                   alignment: Alignment.centerLeft,
@@ -229,3 +304,52 @@ class CyberThreatsScreen extends StatelessWidget {
     );
   }
 }
+
+class _ScenarioCase {
+  final String title;
+  final String situation;
+  final String risk;
+  final String safeResponse;
+
+  const _ScenarioCase({
+    required this.title,
+    required this.situation,
+    required this.risk,
+    required this.safeResponse,
+  });
+}
+
+const List<_ScenarioCase> _scenarios = [
+  _ScenarioCase(
+    title: 'Urgent Call from a "Bank Officer"',
+    situation:
+        'A caller warns your debit card will be blocked in 10 minutes unless you read back the OTP just sent to your phone.',
+    risk: 'Social engineering and OTP theft designed to authorize an immediate transfer.',
+    safeResponse:
+        'Hang up without sharing the OTP, save the caller number, and verify directly by calling the official number printed on the back of your card.',
+  ),
+  _ScenarioCase(
+    title: 'Friend Asking for Emergency Cash Online',
+    situation:
+        'A social media account with your friend’s name and photo messages asking you to transfer money urgently to an unfamiliar UPI ID.',
+    risk: 'Account cloning or hacked social media impersonation scam.',
+    safeResponse:
+        'Do not transfer money. Call your friend on their known phone number to verify, save screenshots of the fake chat, and report the impersonating account.',
+  ),
+  _ScenarioCase(
+    title: 'Threatening Message Demanding Payment',
+    situation:
+        'An unknown sender threatens to share private photos or personal details unless you pay them immediately.',
+    risk: 'Online extortion/blackmail — paying rarely stops further demands.',
+    safeResponse:
+        'Do not pay or argue. Capture unedited screenshots with usernames and timestamps, block the sender after saving evidence, and report to the cybercrime portal (1930 / cybercrime.gov.in in India) or local police.',
+  ),
+  _ScenarioCase(
+    title: 'Free Game or App Sent as an APK Link',
+    situation:
+        'Someone shares a link promising a free paid app or game as a direct .apk download outside the official app store.',
+    risk: 'Malware or spyware that can read messages, steal passwords, or capture OTPs.',
+    safeResponse:
+        'Do not install the file. Delete the message and download apps only from official verified app stores.',
+  ),
+];
