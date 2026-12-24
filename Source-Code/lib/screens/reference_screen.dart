@@ -39,7 +39,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 4,
+      length: 5,
       child: Scaffold(
         appBar: AppBar(
           leading: widget.onOpenMenu != null
@@ -60,6 +60,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               Tab(text: 'Action Steps'),
               Tab(text: 'Glossary'),
               Tab(text: 'Helplines'),
+              Tab(text: 'FAQ'),
             ],
           ),
         ),
@@ -73,6 +74,7 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
                   _buildChecklistTab(),
                   _buildGlossaryTab(),
                   _buildHelplinesTab(context),
+                  _buildFaqTab(),
                 ],
               ),
             ),
@@ -408,6 +410,90 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
               'If you are in another country, contact your local police cybercrime unit, national consumer protection agency, or official bank fraud helpline directly.',
           backgroundColor: AppColors.warningBg,
           accentColor: AppColors.warningAmber,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFaqTab() {
+    const faqs = [
+      (
+        q: 'What is cyber safety and why does it matter?',
+        a: 'Cyber safety means protecting your personal data, accounts, devices, and money while using the internet. Good habits help prevent scams, identity theft, and stressful financial losses.',
+        tag: 'Cyber Safety',
+      ),
+      (
+        q: 'Do I ever need to enter my UPI PIN to receive money?',
+        a: 'No. Your UPI PIN is strictly for sending money out of your account. Never enter it or scan an unknown QR code to "receive" a payment or refund.',
+        tag: 'Online Fraud',
+      ),
+      (
+        q: 'What makes a password strong?',
+        a: 'A strong password is a unique passphrase of at least 12–16 characters mixing words, numbers, and symbols. Avoid reusing passwords and store them safely in a trusted password manager with 2FA enabled.',
+        tag: 'Passwords',
+      ),
+      (
+        q: 'Is it safe to post photos of ID cards or boarding passes online?',
+        a: 'No. Scammers can harvest barcodes, ID numbers, and personal details for impersonation or fraud. Always blur or hide sensitive information and review your social media privacy settings.',
+        tag: 'Privacy',
+      ),
+      (
+        q: 'What should I do first if I fall victim to online financial fraud in India?',
+        a: 'Stop all contact, freeze your card or account through your official bank app, call the 1930 helpline immediately, and file a complaint on https://cybercrime.gov.in with screenshots and transaction IDs.',
+        tag: 'Reporting',
+      ),
+      (
+        q: 'Should I delete scam messages or chats after being targeted?',
+        a: 'No. Keep unedited screenshots showing phone numbers, usernames, URLs, and dates/times before blocking or muting the sender. These records help banks and law enforcement investigate.',
+        tag: 'Reporting',
+      ),
+    ];
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+      children: [
+        const InfoCallout(
+          icon: Icons.help_outline_rounded,
+          title: 'Frequently Asked Questions',
+          body: 'Quick, plain-language answers to common cyber safety, fraud, password, privacy, and reporting questions.',
+          backgroundColor: AppColors.skyTint,
+          accentColor: AppColors.primaryBlue,
+        ),
+        const SizedBox(height: 14),
+        ...faqs.map(
+          (item) => Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Card(
+              clipBehavior: Clip.antiAlias,
+              child: ExpansionTile(
+                title: Text(
+                  item.q,
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5),
+                ),
+                subtitle: Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    item.tag,
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      color: AppColors.primaryBlue,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      item.a,
+                      style: const TextStyle(fontSize: 13.5, height: 1.45),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       ],
     );
