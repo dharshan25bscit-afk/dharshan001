@@ -7,11 +7,13 @@ import 'topic_detail_screen.dart';
 class TopicsScreen extends StatefulWidget {
   final ProgressStore store;
   final void Function(String topicId) onStartTopicQuiz;
+  final VoidCallback? onOpenMenu;
 
   const TopicsScreen({
     super.key,
     required this.store,
     required this.onStartTopicQuiz,
+    this.onOpenMenu,
   });
 
   @override
@@ -53,7 +55,14 @@ class _TopicsScreenState extends State<TopicsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Awareness Topics'),
+        leading: widget.onOpenMenu != null
+            ? IconButton(
+                tooltip: 'Open navigation menu',
+                icon: const Icon(Icons.menu_rounded),
+                onPressed: widget.onOpenMenu,
+              )
+            : null,
+        title: const Text('Learn'),
       ),
       body: SafeArea(
         child: Center(

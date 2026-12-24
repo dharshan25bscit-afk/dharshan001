@@ -8,11 +8,13 @@ import 'topic_detail_screen.dart';
 class HomeScreen extends StatelessWidget {
   final ProgressStore store;
   final void Function(int tabIndex) onNavigateTab;
+  final VoidCallback? onOpenMenu;
 
   const HomeScreen({
     super.key,
     required this.store,
     required this.onNavigateTab,
+    this.onOpenMenu,
   });
 
   @override
@@ -26,6 +28,13 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leading: onOpenMenu != null
+            ? IconButton(
+                tooltip: 'Open navigation menu',
+                icon: const Icon(Icons.menu_rounded),
+                onPressed: onOpenMenu,
+              )
+            : null,
         title: const Row(
           children: [
             ShieldaLogo(size: 34),
@@ -169,14 +178,14 @@ class HomeScreen extends StatelessWidget {
                                 ),
                               ),
                               OutlinedButton.icon(
-                                onPressed: () => onNavigateTab(3),
+                                onPressed: () => onNavigateTab(5),
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: Colors.white,
                                   side: BorderSide(color: Colors.white.withValues(alpha: 0.7)),
                                   padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
                                 ),
                                 icon: const Icon(Icons.shield_outlined, size: 18),
-                                label: const Text('Quick Reference'),
+                                label: const Text('Resources'),
                               ),
                             ],
                           ),
@@ -269,14 +278,14 @@ class HomeScreen extends StatelessWidget {
                         title: 'Knowledge Quiz',
                         subtitle: '${ShieldaData.quizQuestions.length} scenario questions with instant tips',
                         badge: 'TEST',
-                        onTap: () => onNavigateTab(2),
+                        onTap: () => onNavigateTab(4),
                       ),
                       _LearningOptionCard(
                         icon: Icons.checklist_rounded,
-                        title: 'Quick Reference',
+                        title: 'Resources',
                         subtitle: 'Action checklist, glossary & helplines',
                         badge: 'GUIDE',
-                        onTap: () => onNavigateTab(3),
+                        onTap: () => onNavigateTab(5),
                       ),
                     ];
 
@@ -327,7 +336,7 @@ class HomeScreen extends StatelessWidget {
                       subtitle: store.bestQuizTotal == 0
                           ? 'Tap to test key concepts'
                           : '${((store.bestQuizScore / store.bestQuizTotal) * 100).round()}% accuracy',
-                      onTap: () => onNavigateTab(2),
+                      onTap: () => onNavigateTab(4),
                     );
 
                     if (isCompact) {
@@ -374,7 +383,7 @@ class HomeScreen extends StatelessWidget {
                                   store: store,
                                   onTestTopic: () {
                                     Navigator.of(context).pop();
-                                    onNavigateTab(2);
+                                    onNavigateTab(4);
                                   },
                                 ),
                               ),

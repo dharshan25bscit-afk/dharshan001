@@ -9,12 +9,14 @@ class QuizScreen extends StatefulWidget {
   final ProgressStore store;
   final String? initialTopicId;
   final VoidCallback? onTopicFilterConsumed;
+  final VoidCallback? onOpenMenu;
 
   const QuizScreen({
     super.key,
     required this.store,
     this.initialTopicId,
     this.onTopicFilterConsumed,
+    this.onOpenMenu,
   });
 
   @override
@@ -88,7 +90,14 @@ class _QuizScreenState extends State<QuizScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Knowledge Check'),
+        leading: widget.onOpenMenu != null
+            ? IconButton(
+                tooltip: 'Open navigation menu',
+                icon: const Icon(Icons.menu_rounded),
+                onPressed: widget.onOpenMenu,
+              )
+            : null,
+        title: const Text('Quiz'),
       ),
       body: SafeArea(
         child: Center(

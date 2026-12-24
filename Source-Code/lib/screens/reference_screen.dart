@@ -7,8 +7,9 @@ import '../widgets/common_widgets.dart';
 
 class ReferenceScreen extends StatefulWidget {
   final ProgressStore store;
+  final VoidCallback? onOpenMenu;
 
-  const ReferenceScreen({super.key, required this.store});
+  const ReferenceScreen({super.key, required this.store, this.onOpenMenu});
 
   @override
   State<ReferenceScreen> createState() => _ReferenceScreenState();
@@ -40,7 +41,14 @@ class _ReferenceScreenState extends State<ReferenceScreen> {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Quick Reference'),
+          leading: widget.onOpenMenu != null
+              ? IconButton(
+                  tooltip: 'Open navigation menu',
+                  icon: const Icon(Icons.menu_rounded),
+                  onPressed: widget.onOpenMenu,
+                )
+              : null,
+          title: const Text('Resources'),
           bottom: const TabBar(
             labelColor: AppColors.primaryBlue,
             indicatorColor: AppColors.primaryBlue,
