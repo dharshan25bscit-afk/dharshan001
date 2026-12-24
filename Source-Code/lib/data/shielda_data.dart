@@ -473,6 +473,51 @@ class ShieldaData {
       ],
     ),
     CyberTopic(
+      id: 'suspicious_links_sources',
+      title: 'Spotting Fake Sites & Links',
+      category: 'Scams',
+      shortSummary: 'Learn to identify suspicious websites, misleading links, and untrusted online sources.',
+      explanation:
+          'Many online scams and malware infections begin with a single deceptive click. Knowing how to inspect web addresses, recognize misleading links, and evaluate whether an online source is trustworthy protects you from fraud and misinformation.',
+      readTime: '4 min read',
+      icon: Icons.link_off_rounded,
+      keyPoints: [
+        'Suspicious Websites: Watch for lookalike spellings (e.g., "paypa1" or "gov-verify.example"), missing contact/about pages, poor grammar, and unrealistic discounts.',
+        'Misleading Links: On desktop, hover over a link before clicking to see the real destination. Be cautious of shortened links (bit.ly, etc.) and urgent buttons inside emails or SMS.',
+        'Untrusted Online Sources: Check the author, publication date, and whether independent reputable outlets confirm the claim. Avoid acting on anonymous forwards or pop-up ads.',
+        'HTTPS Is Not Everything: A padlock icon only means the connection is encrypted—scam sites can also use HTTPS, so always verify the actual domain name.',
+      ],
+      lawfulNextSteps: [
+        'Close suspicious websites immediately without entering passwords, OTPs, or payment details.',
+        'Type the official web address directly into your browser or open the official verified mobile app.',
+        'Capture screenshots of the URL and page if you suspect a phishing or impersonation site.',
+        'Report malicious URLs to your browser’s Safe Browsing tool, your bank (if impersonated), or the national cybercrime portal.',
+      ],
+      avoidList: [
+        'Do not rely on links sent by strangers in SMS, WhatsApp, or social media comments.',
+        'Do not trust a site solely because it appears as a top "Sponsored" search result.',
+        'Do not download files or enter card details on sites with pop-up countdown timers.',
+      ],
+      legalNote:
+          'Operating spoofed websites or distributing deceptive links to steal credentials or money is unlawful under cybercrime statutes. Preserving the exact URL helps authorities take down scam domains.',
+      examples: [
+        TopicExample(
+          title: 'Misleading Hyperlink Text',
+          scenario:
+              'An email displays a button reading "https://yourbank.com/verify", but hovering reveals the real destination is "http://verify-login-help.example".',
+          warningSigns: 'Displayed link text does not match the actual destination URL, urgent login demand.',
+          lawfulStep: 'Do not click the button. Open your bank’s official app directly and report the email as phishing.',
+        ),
+        TopicExample(
+          title: 'Untrusted Search Ad for Customer Care',
+          scenario:
+              'Searching for a helpline brings up a paid ad with a personal mobile number claiming to be official support.',
+          warningSigns: 'Sponsored ad from an unfamiliar domain, mobile number instead of toll-free helpline.',
+          lawfulStep: 'Scroll past unverified ads and check the official company website or the number printed on your card/bill.',
+        ),
+      ],
+    ),
+    CyberTopic(
       id: 'evidence_preservation',
       title: 'Digital Evidence & Reporting',
       category: 'Legal Basics',
