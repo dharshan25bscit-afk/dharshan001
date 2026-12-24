@@ -142,6 +142,48 @@ class DashboardScreen extends StatelessWidget {
 
                 const SizedBox(height: 20),
 
+                // Overall Learning Achievements
+                const SectionHeader(title: 'Learning Achievements'),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    _AchievementBadge(
+                      icon: Icons.flag_rounded,
+                      title: 'First Step',
+                      unlocked: completedList.isNotEmpty,
+                    ),
+                    _AchievementBadge(
+                      icon: Icons.explore_rounded,
+                      title: 'Safety Explorer',
+                      unlocked: completedList.length >= 3,
+                    ),
+                    _AchievementBadge(
+                      icon: Icons.workspace_premium_rounded,
+                      title: 'Cyber Guardian',
+                      unlocked: totalTopics > 0 && completedList.length >= totalTopics,
+                    ),
+                    _AchievementBadge(
+                      icon: Icons.quiz_rounded,
+                      title: 'Quiz Starter',
+                      unlocked: store.quizAttemptsCount >= 1,
+                    ),
+                    _AchievementBadge(
+                      icon: Icons.verified_rounded,
+                      title: 'Sharp Defender',
+                      unlocked: bestPercent >= 80 && store.bestQuizTotal > 0,
+                    ),
+                    _AchievementBadge(
+                      icon: Icons.checklist_rounded,
+                      title: 'Prepared Citizen',
+                      unlocked: store.checkedSteps.length >= ShieldaData.emergencyChecklist.length,
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 20),
+
                 // 2. Quiz Scores Summary
                 SectionHeader(
                   title: 'Quiz Scores',
@@ -526,6 +568,51 @@ class _StatCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _AchievementBadge extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final bool unlocked;
+
+  const _AchievementBadge({
+    required this.icon,
+    required this.title,
+    required this.unlocked,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: unlocked ? AppColors.successBg : AppColors.skyTint.withValues(alpha: 0.55),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: unlocked ? AppColors.successGreen.withValues(alpha: 0.45) : AppColors.borderBlue,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            unlocked ? icon : Icons.lock_outline_rounded,
+            size: 16,
+            color: unlocked ? AppColors.successGreen : AppColors.mutedText,
+          ),
+          const SizedBox(width: 6),
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+              color: unlocked ? AppColors.deepNavy : AppColors.mutedText,
+            ),
+          ),
+        ],
       ),
     );
   }
